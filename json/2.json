@@ -1,0 +1,292 @@
+{
+    "instances": [
+        {
+            "id": "stick_1",
+            "type": "stick",
+            "position": [
+                -11.001257,
+                0,
+                -14.354869
+            ],
+            "rotation": [
+                1.570796,
+                0,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "peg_1",
+            "type": "peg",
+            "position": [
+                -3.861749,
+                -4.969484,
+                -14.978563
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "peg_2",
+            "type": "peg",
+            "position": [
+                -1.243073,
+                -19.947735,
+                -17.82755
+            ],
+            "rotation": [
+                0,
+                -1.570796,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "peg_3",
+            "type": "peg",
+            "position": [
+                -13.826979,
+                27.365716,
+                -12.834638
+            ],
+            "rotation": [
+                1.570796,
+                0,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "peg_4",
+            "type": "peg",
+            "position": [
+                -1.243062,
+                19.994282,
+                -17.827219
+            ],
+            "rotation": [
+                0,
+                1.570796,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "peg_5",
+            "type": "peg",
+            "position": [
+                -13.826988,
+                -27.296934,
+                -12.834645
+            ],
+            "rotation": [
+                1.570796,
+                0,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "peg_6",
+            "type": "peg",
+            "position": [
+                -8.854841,
+                20.003824,
+                -14.94085
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "peg_7",
+            "type": "peg",
+            "position": [
+                -3.880546,
+                -27.410303,
+                -17.827388
+            ],
+            "rotation": [
+                1.570796,
+                0,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "peg_8",
+            "type": "peg",
+            "position": [
+                -13.826987,
+                -9.962231,
+                -9.985812
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "direction": "pos"
+        }
+    ],
+    "connections": [
+        {
+            "from": {
+                "part": "peg_3",
+                "end": "point1"
+            },
+            "to": {
+                "part": "stick_1",
+                "hole": "conn_hole_23"
+            }
+        },
+        {
+            "from": {
+                "part": "peg_4",
+                "end": "point2"
+            },
+            "to": {
+                "part": "stick_1",
+                "hole": "conn_hole_20"
+            }
+        },
+        {
+            "from": {
+                "part": "peg_2",
+                "end": "point1"
+            },
+            "to": {
+                "part": "stick_1",
+                "hole": "conn_hole_18"
+            }
+        },
+        {
+            "from": {
+                "part": "peg_1",
+                "end": "point2"
+            },
+            "to": {
+                "part": "stick_1",
+                "hole": "conn_hole_4"
+            }
+        },
+        {
+            "from": {
+                "part": "peg_7",
+                "end": "point2"
+            },
+            "to": {
+                "part": "stick_1",
+                "hole": "conn_hole_21"
+            }
+        },
+        {
+            "from": {
+                "part": "peg_8",
+                "end": "point2"
+            },
+            "to": {
+                "part": "stick_1",
+                "hole": "conn_hole_10"
+            }
+        },
+        {
+            "from": {
+                "part": "peg_6",
+                "end": "point2"
+            },
+            "to": {
+                "part": "stick_1",
+                "hole": "conn_hole_17"
+            }
+        },
+        {
+            "from": {
+                "part": "peg_5",
+                "end": "point2"
+            },
+            "to": {
+                "part": "stick_1",
+                "hole": "conn_hole_24"
+            }
+        }
+    ],
+    "multi_connections": [],
+    "steps": [
+        {
+            "action": "add",
+            "part": "stick_1"
+        },
+        {
+            "action": "add",
+            "part": "peg_1"
+        },
+        {
+            "action": "connect",
+            "connection_index": 3
+        },
+        {
+            "action": "add",
+            "part": "peg_2"
+        },
+        {
+            "action": "connect",
+            "connection_index": 2
+        },
+        {
+            "action": "add",
+            "part": "peg_3"
+        },
+        {
+            "action": "connect",
+            "connection_index": 0
+        },
+        {
+            "action": "add",
+            "part": "peg_4"
+        },
+        {
+            "action": "connect",
+            "connection_index": 1
+        },
+        {
+            "action": "add",
+            "part": "peg_5"
+        },
+        {
+            "action": "connect",
+            "connection_index": 7
+        },
+        {
+            "action": "add",
+            "part": "peg_6"
+        },
+        {
+            "action": "connect",
+            "connection_index": 6
+        },
+        {
+            "action": "add",
+            "part": "peg_7"
+        },
+        {
+            "action": "connect",
+            "connection_index": 4
+        },
+        {
+            "action": "add",
+            "part": "peg_8"
+        },
+        {
+            "action": "connect",
+            "connection_index": 5
+        }
+    ]
+}

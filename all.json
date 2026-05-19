@@ -1,0 +1,2842 @@
+{
+    "beam15": {
+        "transform": {
+            "location": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "rotation": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "dimensions": [
+                4.5,
+                74.5,
+                5.0
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        "connections": [
+            {
+                "name": "conn_hole_1",
+                "type": "hole_female",
+                "position": [
+                    0.0,
+                    35.000008,
+                    0.0
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_10",
+                "type": "hole_female",
+                "position": [
+                    0.0,
+                    -9.99999,
+                    0.0
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_11",
+                "type": "hole_female",
+                "position": [
+                    0.0,
+                    -14.999994,
+                    0.0
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_12",
+                "type": "hole_female",
+                "position": [
+                    0.0,
+                    -19.999996,
+                    0.0
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_13",
+                "type": "hole_female",
+                "position": [
+                    0.0,
+                    -24.999998,
+                    0.0
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_14",
+                "type": "hole_female",
+                "position": [
+                    0.0,
+                    -30.0,
+                    0.0
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_15",
+                "type": "hole_female",
+                "position": [
+                    0.0,
+                    -35.000004,
+                    0.0
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_2",
+                "type": "hole_female",
+                "position": [
+                    0.0,
+                    30.0,
+                    0.0
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_3",
+                "type": "hole_female",
+                "position": [
+                    0.0,
+                    25.000002,
+                    0.0
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_4",
+                "type": "hole_female",
+                "position": [
+                    0.0,
+                    20.000006,
+                    0.0
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_5",
+                "type": "hole_female",
+                "position": [
+                    0.0,
+                    15.000006,
+                    0.0
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_6",
+                "type": "hole_female",
+                "position": [
+                    0.0,
+                    10.00001,
+                    0.0
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_7",
+                "type": "hole_female",
+                "position": [
+                    0.0,
+                    5.000013,
+                    0.0
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_8",
+                "type": "hole_female",
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_9",
+                "type": "hole_female",
+                "position": [
+                    0.0,
+                    -4.999987,
+                    0.0
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            }
+        ]
+    },
+    "Pin 3L": {
+        "transform": {
+            "location": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "rotation": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "dimensions": [
+                15.0,
+                4.500001,
+                5.000001
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        "connections": [
+            {
+                "name": "conn_hole_1",
+                "type": "hole_female",
+                "position": [
+                    0.0,
+                    0.0,
+                    -0.003409
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "point1",
+                "type": "hole_male",
+                "position": [
+                    5.606371,
+                    0.0,
+                    0.000937
+                ],
+                "rotation": [
+                    0.0,
+                    1.570796,
+                    0.0
+                ],
+                "direction": [
+                    1.0,
+                    0.0,
+                    0.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "point2",
+                "type": "hole_male",
+                "position": [
+                    -5.606371,
+                    0.0,
+                    0.000937
+                ],
+                "rotation": [
+                    0.0,
+                    -1.570796,
+                    0.0
+                ],
+                "direction": [
+                    -1.0,
+                    0.0,
+                    0.0
+                ],
+                "occupied": false
+            }
+        ]
+    },
+    "perpendikular axle joiner": {
+        "transform": {
+            "location": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "rotation": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "dimensions": [
+                4.969321,
+                4.96932,
+                9.442828
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        "connections": [
+            {
+                "name": "conn_axle_hole_1",
+                "type": "axle_female",
+                "position": [
+                    0.00018,
+                    0.006976,
+                    -2.224205
+                ],
+                "rotation": [
+                    1.570796,
+                    0.0,
+                    -1.570796
+                ],
+                "directions": [
+                    [
+                        -1.0,
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        1.0,
+                        -0.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_1",
+                "type": "hole_female",
+                "position": [
+                    0.000335,
+                    0.007587,
+                    2.7024
+                ],
+                "rotation": [
+                    1.570797,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            }
+        ]
+    },
+    "axlepeg": {
+        "transform": {
+            "location": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "rotation": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "dimensions": [
+                4.0,
+                10.000004,
+                4.000001
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        "connections": [
+            {
+                "name": "axle_point_1",
+                "type": "axle_male",
+                "position": [
+                    0.0,
+                    2.75,
+                    0.0
+                ],
+                "rotation": [
+                    -1.570796,
+                    3.141591,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    1.0,
+                    0.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "point2",
+                "type": "hole_male",
+                "position": [
+                    0.0,
+                    -2.638179,
+                    0.0
+                ],
+                "rotation": [
+                    1.570796,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    -1.0,
+                    0.0
+                ],
+                "occupied": false
+            }
+        ]
+    },
+    "longpeg": {
+        "transform": {
+            "location": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "rotation": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "dimensions": [
+                4.000266,
+                15.000004,
+                3.900501
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        "connections": [
+            {
+                "name": "point1",
+                "type": "hole_male",
+                "position": [
+                    -0.003198,
+                    5.39962,
+                    0.004904
+                ],
+                "rotation": [
+                    -1.570797,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    1.0,
+                    0.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "point2",
+                "type": "hole_male",
+                "position": [
+                    0.007235,
+                    0.049548,
+                    -0.009906
+                ],
+                "rotation": [
+                    -1.570797,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    1.0,
+                    0.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "point3",
+                "type": "hole_male",
+                "position": [
+                    -0.002519,
+                    -4.934115,
+                    0.004585
+                ],
+                "rotation": [
+                    1.570795,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    -1.0,
+                    0.0
+                ],
+                "occupied": false
+            }
+        ]
+    },
+    "axle16": {
+        "transform": {
+            "location": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "rotation": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "dimensions": [
+                3.0,
+                3.000022,
+                80.000015
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        "connections": [
+            {
+                "name": "axle_point_1",
+                "type": "axle_male",
+                "position": [
+                    0.0,
+                    0.0,
+                    37.42128
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "axle_point_10",
+                "type": "axle_male",
+                "position": [
+                    0.0,
+                    0.0,
+                    -7.578722
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "axle_point_11",
+                "type": "axle_male",
+                "position": [
+                    0.0,
+                    0.0,
+                    -12.578728
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "axle_point_12",
+                "type": "axle_male",
+                "position": [
+                    0.0,
+                    0.0,
+                    -17.57873
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "axle_point_13",
+                "type": "axle_male",
+                "position": [
+                    0.0,
+                    0.0,
+                    -22.57873
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "axle_point_14",
+                "type": "axle_male",
+                "position": [
+                    0.0,
+                    0.0,
+                    -27.578735
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "axle_point_15",
+                "type": "axle_male",
+                "position": [
+                    0.0,
+                    0.0,
+                    -32.578739
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "axle_point_16",
+                "type": "axle_male",
+                "position": [
+                    0.0,
+                    0.0,
+                    -37.580662
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "axle_point_2",
+                "type": "axle_male",
+                "position": [
+                    0.0,
+                    0.0,
+                    32.421272
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "axle_point_3",
+                "type": "axle_male",
+                "position": [
+                    0.0,
+                    0.0,
+                    27.421274
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "axle_point_4",
+                "type": "axle_male",
+                "position": [
+                    0.0,
+                    0.0,
+                    22.421276
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "axle_point_5",
+                "type": "axle_male",
+                "position": [
+                    0.0,
+                    0.0,
+                    17.421276
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "axle_point_6",
+                "type": "axle_male",
+                "position": [
+                    0.0,
+                    0.0,
+                    12.421281
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "axle_point_7",
+                "type": "axle_male",
+                "position": [
+                    0.0,
+                    0.0,
+                    7.421283
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "axle_point_8",
+                "type": "axle_male",
+                "position": [
+                    0.0,
+                    0.0,
+                    2.42128
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "axle_point_9",
+                "type": "axle_male",
+                "position": [
+                    0.0,
+                    0.0,
+                    -2.578719
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "occupied": false
+            }
+        ]
+    },
+    "beam5x15": {
+        "transform": {
+            "location": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "rotation": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "dimensions": [
+                24.639332,
+                74.633102,
+                4.861382
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        "connections": [
+            {
+                "name": "conn_hole_1",
+                "type": "hole_female",
+                "position": [
+                    10.008745,
+                    34.999847,
+                    -0.060367
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_10",
+                "type": "hole_female",
+                "position": [
+                    10.016817,
+                    -9.99456,
+                    -0.020046
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_11",
+                "type": "hole_female",
+                "position": [
+                    10.016817,
+                    -14.993912,
+                    -0.020047
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_12",
+                "type": "hole_female",
+                "position": [
+                    10.016817,
+                    -19.993279,
+                    -0.020047
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_13",
+                "type": "hole_female",
+                "position": [
+                    10.016817,
+                    -24.992725,
+                    -0.020048
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_14",
+                "type": "hole_female",
+                "position": [
+                    10.016817,
+                    -29.992039,
+                    -0.020048
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_15",
+                "type": "hole_female",
+                "position": [
+                    10.014055,
+                    -34.991493,
+                    -0.06062
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_16",
+                "type": "hole_female",
+                "position": [
+                    5.017435,
+                    -34.991428,
+                    -0.020048
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_17",
+                "type": "hole_female",
+                "position": [
+                    -0.019592,
+                    -34.991455,
+                    -0.129822
+                ],
+                "rotation": [
+                    1.570796,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_18",
+                "type": "hole_female",
+                "position": [
+                    -4.981323,
+                    -34.991428,
+                    -0.020048
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_19",
+                "type": "hole_female",
+                "position": [
+                    -9.99951,
+                    -34.991493,
+                    -0.060866
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_2",
+                "type": "hole_female",
+                "position": [
+                    10.016817,
+                    30.000473,
+                    -0.020043
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_20",
+                "type": "hole_female",
+                "position": [
+                    -9.98069,
+                    -29.992039,
+                    -0.020048
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_21",
+                "type": "hole_female",
+                "position": [
+                    -9.98069,
+                    -24.992725,
+                    -0.020048
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_22",
+                "type": "hole_female",
+                "position": [
+                    -9.98069,
+                    -19.993279,
+                    -0.020047
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_23",
+                "type": "hole_female",
+                "position": [
+                    -9.98069,
+                    -14.993912,
+                    -0.020047
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_24",
+                "type": "hole_female",
+                "position": [
+                    -9.98069,
+                    -9.99456,
+                    -0.020046
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_25",
+                "type": "hole_female",
+                "position": [
+                    -9.98069,
+                    -4.995155,
+                    -0.020046
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_26",
+                "type": "hole_female",
+                "position": [
+                    -9.98069,
+                    0.004196,
+                    -0.020045
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_27",
+                "type": "hole_female",
+                "position": [
+                    -9.98069,
+                    5.00354,
+                    -0.020045
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_28",
+                "type": "hole_female",
+                "position": [
+                    -9.98069,
+                    10.003014,
+                    -0.020045
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_29",
+                "type": "hole_female",
+                "position": [
+                    -9.98069,
+                    15.002335,
+                    -0.020044
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_3",
+                "type": "hole_female",
+                "position": [
+                    10.016817,
+                    25.001167,
+                    -0.020043
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_30",
+                "type": "hole_female",
+                "position": [
+                    -9.98069,
+                    20.001671,
+                    -0.020044
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_31",
+                "type": "hole_female",
+                "position": [
+                    -9.98069,
+                    25.001167,
+                    -0.020043
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_32",
+                "type": "hole_female",
+                "position": [
+                    -9.98069,
+                    30.000473,
+                    -0.020043
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_33",
+                "type": "hole_female",
+                "position": [
+                    -9.988756,
+                    34.999847,
+                    -0.060367
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_34",
+                "type": "hole_female",
+                "position": [
+                    -4.981323,
+                    34.999786,
+                    -0.020042
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_35",
+                "type": "hole_female",
+                "position": [
+                    -0.019592,
+                    34.999741,
+                    -0.129815
+                ],
+                "rotation": [
+                    -1.570796,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        -1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_36",
+                "type": "hole_female",
+                "position": [
+                    5.017435,
+                    34.999786,
+                    -0.020042
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_4",
+                "type": "hole_female",
+                "position": [
+                    10.016817,
+                    20.001671,
+                    -0.020044
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_5",
+                "type": "hole_female",
+                "position": [
+                    10.016817,
+                    15.002335,
+                    -0.020044
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_6",
+                "type": "hole_female",
+                "position": [
+                    10.016817,
+                    10.003014,
+                    -0.020045
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_7",
+                "type": "hole_female",
+                "position": [
+                    10.016817,
+                    5.00354,
+                    -0.020045
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_8",
+                "type": "hole_female",
+                "position": [
+                    10.016817,
+                    0.004196,
+                    -0.020045
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_9",
+                "type": "hole_female",
+                "position": [
+                    10.016817,
+                    -4.995155,
+                    -0.020046
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            }
+        ]
+    },
+    "stick": {
+        "transform": {
+            "location": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "rotation": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "dimensions": [
+                14.730816,
+                9.847691,
+                54.563202
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        "connections": [
+            {
+                "name": "conn_hole_1",
+                "type": "hole_female",
+                "position": [
+                    7.139674,
+                    -3.472516,
+                    -15.001523
+                ],
+                "rotation": [
+                    -1.570797,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_10",
+                "type": "hole_female",
+                "position": [
+                    -2.825567,
+                    1.520232,
+                    9.962231
+                ],
+                "rotation": [
+                    -1.570797,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_11",
+                "type": "hole_female",
+                "position": [
+                    -2.825566,
+                    1.520233,
+                    4.969483
+                ],
+                "rotation": [
+                    -1.570797,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_12",
+                "type": "hole_female",
+                "position": [
+                    -2.825565,
+                    1.520234,
+                    -0.02327
+                ],
+                "rotation": [
+                    -1.570797,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_13",
+                "type": "hole_female",
+                "position": [
+                    -2.825564,
+                    1.520234,
+                    -5.016021
+                ],
+                "rotation": [
+                    -1.570797,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_14",
+                "type": "hole_female",
+                "position": [
+                    -2.825563,
+                    1.520235,
+                    -10.008774
+                ],
+                "rotation": [
+                    -1.570797,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_15",
+                "type": "hole_female",
+                "position": [
+                    -2.798302,
+                    1.520236,
+                    -15.028305
+                ],
+                "rotation": [
+                    -1.570797,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_16",
+                "type": "hole_female",
+                "position": [
+                    -2.825558,
+                    1.520236,
+                    -19.994282
+                ],
+                "rotation": [
+                    -1.570797,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_17",
+                "type": "hole_female",
+                "position": [
+                    2.146579,
+                    -3.434806,
+                    -20.003824
+                ],
+                "rotation": [
+                    -1.570797,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_18",
+                "type": "hole_female",
+                "position": [
+                    6.909359,
+                    -3.472518,
+                    19.947735
+                ],
+                "rotation": [
+                    -1.570796,
+                    0.0,
+                    1.570796
+                ],
+                "directions": [
+                    [
+                        1.0,
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        -1.0,
+                        -0.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_19",
+                "type": "hole_female",
+                "position": [
+                    6.90936,
+                    -3.472516,
+                    -0.02327
+                ],
+                "rotation": [
+                    -1.570796,
+                    0.0,
+                    1.570796
+                ],
+                "directions": [
+                    [
+                        1.0,
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        -1.0,
+                        -0.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_2",
+                "type": "hole_female",
+                "position": [
+                    7.139674,
+                    -3.472517,
+                    -10.008772
+                ],
+                "rotation": [
+                    -1.570797,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_20",
+                "type": "hole_female",
+                "position": [
+                    6.90937,
+                    -3.472513,
+                    -19.994282
+                ],
+                "rotation": [
+                    -1.570796,
+                    0.0,
+                    1.570796
+                ],
+                "directions": [
+                    [
+                        1.0,
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        -1.0,
+                        -0.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_21",
+                "type": "hole_female",
+                "position": [
+                    7.120874,
+                    -3.472519,
+                    24.561478
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_22",
+                "type": "hole_female",
+                "position": [
+                    7.158466,
+                    -3.472512,
+                    -24.64562
+                ],
+                "rotation": [
+                    3.141592,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_23",
+                "type": "hole_female",
+                "position": [
+                    -2.825559,
+                    1.520231,
+                    -24.516891
+                ],
+                "rotation": [
+                    3.141592,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        -1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_24",
+                "type": "hole_female",
+                "position": [
+                    -2.825568,
+                    1.520224,
+                    24.448109
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    [
+                        -0.0,
+                        -0.0,
+                        -1.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_3",
+                "type": "hole_female",
+                "position": [
+                    7.139674,
+                    -3.472517,
+                    -5.016022
+                ],
+                "rotation": [
+                    -1.570797,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_4",
+                "type": "hole_female",
+                "position": [
+                    7.139671,
+                    -3.472519,
+                    4.969484
+                ],
+                "rotation": [
+                    -1.570797,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_5",
+                "type": "hole_female",
+                "position": [
+                    7.13967,
+                    -3.47252,
+                    9.962237
+                ],
+                "rotation": [
+                    -1.570797,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_6",
+                "type": "hole_female",
+                "position": [
+                    7.139669,
+                    -3.47252,
+                    14.954988
+                ],
+                "rotation": [
+                    -1.570797,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_7",
+                "type": "hole_female",
+                "position": [
+                    2.146914,
+                    -3.420123,
+                    19.947735
+                ],
+                "rotation": [
+                    -1.570797,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_8",
+                "type": "hole_female",
+                "position": [
+                    -2.825567,
+                    1.520231,
+                    19.947735
+                ],
+                "rotation": [
+                    -1.570797,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            },
+            {
+                "name": "conn_hole_9",
+                "type": "hole_female",
+                "position": [
+                    -2.825567,
+                    1.520232,
+                    14.954986
+                ],
+                "rotation": [
+                    -1.570797,
+                    0.0,
+                    0.0
+                ],
+                "directions": [
+                    [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    [
+                        -0.0,
+                        1.0,
+                        -0.0
+                    ]
+                ],
+                "occupied": false
+            }
+        ]
+    },
+    "peg": {
+        "transform": {
+            "location": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "rotation": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "dimensions": [
+                4.0,
+                4.0,
+                10.000001
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        "connections": [
+            {
+                "name": "point1",
+                "type": "hole_male",
+                "position": [
+                    0.000163,
+                    0.0,
+                    2.848825
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "occupied": false
+            },
+            {
+                "name": "point2",
+                "type": "hole_male",
+                "position": [
+                    0.000163,
+                    0.0,
+                    -2.848825
+                ],
+                "rotation": [
+                    -3.141592,
+                    0.0,
+                    0.0
+                ],
+                "direction": [
+                    0.0,
+                    0.0,
+                    -1.0
+                ],
+                "occupied": false
+            }
+        ]
+    }
+}

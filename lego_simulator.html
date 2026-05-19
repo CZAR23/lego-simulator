@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEGO BUILD SIM</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&display=swap');
+
+        :root {
+            --bg: #080b10;
+            --surface: #0d1219;
+            --border: #1a2535;
+            --border2: #243040;
+            --accent: #e8c547;
+            --accent2: #4a9eff;
+            --text: #c8d8e8;
+            --dim: #fdfdfd;
+            --red: #ff4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Space Mono', monospace;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* ── UPLOAD SCREEN ── */
+        #upload-screen {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+            z-index: 100;
+            transition: opacity 0.5s ease;
+        }
+
+        #upload-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .upload-panel {
+            width: 540px;
+            background: var(--surface);
+            border: 1px solid var(--border2);
+            border-radius: 2px;
+            padding: 48px;
+        }
+
+        .upload-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 42px;
+            letter-spacing: 4px;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .upload-sub {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: var(--dim);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .drop-zone {
+            border: 1px dashed var(--border2);
+            border-radius: 2px;
+            padding: 28px 20px;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 14px;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .drop-zone:hover,
+        .drop-zone.drag-over {
+            border-color: var(--accent2);
+            background: rgba(74, 158, 255, 0.04);
+        }
+
+        .drop-zone input[type=file] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+        .drop-label {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--dim);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .drop-name {
+            font-size: 13px;
+            color: var(--accent2);
+            min-height: 18px;
+        }
+
+        .drop-icon {
+            font-size: 22px;
+            margin-bottom: 8px;
+            opacity: 0.5;
+        }
+
+        .file-tag {
+            display: inline-block;
+            background: rgba(74, 158, 255, 0.12);
+            border: 1px solid rgba(74, 158, 255, 0.3);
+            color: var(--accent2);
+            padding: 2px 8px;
+            border-radius: 2px;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .start-btn {
+            width: 100%;
+            margin-top: 24px;
+            padding: 16px;
+            background: var(--accent);
+            color: #080b10;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 20px;
+            letter-spacing: 4px;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.2s;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .start-btn.ready {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .start-btn.ready:hover {
+            background: #f5d060;
+            transform: translateY(-1px);
+        }
+
+        .error-msg {
+            font-size: 10px;
+            color: var(--red);
+            margin-top: 10px;
+            letter-spacing: 1px;
+            min-height: 14px;
+        }
+
+        /* ── VIEWER SCREEN ── */
+        #viewer-screen {
+            position: fixed;
+            inset: 0;
+            display: none;
+        }
+
+        #viewer-screen.active {
+            display: block;
+        }
+
+        #three-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ── HUD OVERLAY ── */
+        #hud {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        /* Top bar */
+        #top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            align-items: stretch;
+            background: rgba(8, 11, 16, 0.92);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            height: 56px;
+            pointer-events: all;
+        }
+
+        .tb-section {
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            border-right: 1px solid var(--border);
+            gap: 10px;
+        }
+
+        .tb-section:last-child {
+            border-right: none;
+        }
+
+        .tb-label {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: var(--dim);
+            text-transform: uppercase;
+        }
+
+        .tb-val {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 22px;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .tb-val-sm {
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        .tb-step-info {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            gap: 16px;
+        }
+
+        .step-badge {
+            background: var(--accent);
+            color: #080b10;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 2px;
+            padding: 3px 10px;
+            border-radius: 2px;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .step-badge.connect-badge {
+            background: var(--accent2);
+            color: #fff;
+        }
+
+        .step-desc {
+            font-size: 12px;
+            color: var(--text);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 360px;
+        }
+
+        .step-sub {
+            font-size: 10px;
+            color: var(--dim);
+        }
+
+        .tb-reset {
+            margin-left: auto;
+            background: none;
+            border: 1px solid var(--border2);
+            color: var(--dim);
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 2px;
+            padding: 0 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            height: 100%;
+            pointer-events: all;
+        }
+
+        .tb-reset:hover {
+            color: var(--text);
+            border-color: var(--dim);
+        }
+
+        /* Bottom bar */
+        #bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(8, 11, 16, 0.92);
+            border-top: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            pointer-events: all;
+        }
+
+        .ctrl-btn {
+            background: none;
+            border: 1px solid var(--border2);
+            color: var(--dim);
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 1px;
+            padding: 10px 18px;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+
+        .ctrl-btn:hover:not(:disabled) {
+            color: var(--text);
+            border-color: var(--text);
+        }
+
+        .ctrl-btn:disabled {
+            opacity: 0.25;
+            cursor: not-allowed;
+        }
+
+        .play-btn {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #080b10;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 16px;
+            letter-spacing: 3px;
+            padding: 10px 28px;
+        }
+
+        .play-btn:hover:not(:disabled) {
+            background: #f5d060;
+            border-color: #f5d060;
+        }
+
+        .play-btn.paused {
+            background: none;
+            border-color: var(--accent2);
+            color: var(--accent2);
+        }
+
+        /* Progress */
+        .progress-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .progress-track {
+            height: 3px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: visible;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent2), var(--accent));
+            border-radius: 2px;
+            transition: width 0.3s ease;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            right: -3px;
+            top: -3px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9px;
+            color: var(--dim);
+            letter-spacing: 1px;
+        }
+
+        /* Direction indicator */
+        #dir-indicator {
+            position: fixed;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(8, 11, 16, 0.9);
+            border: 1px solid var(--border2);
+            border-radius: 2px;
+            padding: 14px 16px;
+            min-width: 140px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        #dir-indicator.visible {
+            opacity: 1;
+        }
+
+        .dir-title {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: var(--dim);
+            margin-bottom: 8px;
+        }
+
+        .dir-arrow {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 6px;
+            line-height: 1;
+        }
+
+        .dir-vec {
+            font-size: 11px;
+            color: var(--accent2);
+            text-align: center;
+        }
+
+        .dir-partname {
+            font-size: 9px;
+            color: var(--dim);
+            text-align: center;
+            margin-top: 4px;
+        }
+
+        /* Hint */
+        #hint-box {
+            position: fixed;
+            left: 24px;
+            top: 72px;
+            background: rgba(8, 11, 16, 0.88);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 12px 16px;
+            font-size: 9px;
+            color: var(--dim);
+            line-height: 2;
+            letter-spacing: 0.5px;
+            pointer-events: none;
+        }
+
+        .hint-key {
+            color: var(--accent2);
+        }
+
+        /* Anim pulse */
+        @keyframes breathe {
+
+            0%,
+            100% {
+                opacity: .4
+            }
+
+            50% {
+                opacity: 1
+            }
+        }
+
+        .anim-dot {
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent2);
+            animation: breathe 0.8s infinite;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ────────────────── UPLOAD SCREEN ────────────────── -->
+    <div id="upload-screen">
+        <div class="upload-panel">
+            <div class="upload-title">LEGO SIM</div>
+            <div class="upload-sub">Step-by-step build simulator</div>
+
+            <!-- Auto-loaded status -->
+            <div class="drop-zone" style="pointer-events:none; border-style:solid; border-color:var(--border);">
+                <div class="drop-icon">🗂️</div>
+                <div class="drop-label">Part Metadata</div>
+                <div class="drop-name" id="all-status"><span class="anim-dot"></span> Loading all.json...</div>
+            </div>
+
+            <div class="drop-zone" style="pointer-events:none; border-style:solid; border-color:var(--border);">
+                <div class="drop-icon">🧱</div>
+                <div class="drop-label">GLB Models</div>
+                <div class="drop-name" id="glb-status"><span class="anim-dot"></span> Loading GLB files...</div>
+            </div>
+
+            <!-- Scene JSON (only user-provided file) -->
+            <div class="drop-zone" id="dz-scene" ondragover="dzDrag(event,'scene')" ondragleave="dzLeave('scene')"
+                ondrop="dzDrop(event,'scene')">
+                <input type="file" accept=".json" onchange="fileChosen(event,'scene')">
+                <div class="drop-icon">📦</div>
+                <div class="drop-label">Scene JSON</div>
+                <div class="drop-name" id="scene-name">lego_scene_*.json — drop or click</div>
+            </div>
+
+            <div style="text-align: center; margin-top: 12px; margin-bottom: 4px;">
+                <button type="button" onclick="loadDemoScene()" style="background: rgba(74, 158, 255, 0.1); border: 1px solid var(--accent2); color: var(--accent2); padding: 8px 16px; border-radius: 2px; cursor: pointer; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 1px; transition: all 0.2s;" onmouseover="this.style.background='rgba(74, 158, 255, 0.2)'" onmouseout="this.style.background='rgba(74, 158, 255, 0.1)'">
+                    LOAD LIVE DEMO
+                </button>
+            </div>
+
+            <div class="error-msg" id="err-msg"></div>
+            <button class="start-btn" id="start-btn" onclick="startSim()">START SIMULATION</button>
+        </div>
+    </div>
+
+    <!-- ────────────────── VIEWER SCREEN ────────────────── -->
+    <div id="viewer-screen">
+        <canvas id="three-canvas"></canvas>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud">
+        <div id="top-bar">
+            <div class="tb-section">
+                <div>
+                    <div class="tb-label">Parts</div>
+                    <div class="tb-val" id="hud-parts">0</div>
+                </div>
+            </div>
+            <div class="tb-section">
+                <div>
+                    <div class="tb-label">Step</div>
+                    <div class="tb-val" id="hud-step">—</div>
+                </div>
+            </div>
+            <div class="tb-step-info" id="tb-step-info">
+                <span class="step-badge" id="step-badge">—</span>
+                <div>
+                    <div class="step-desc" id="step-desc">Load files to begin</div>
+                    <div class="step-sub" id="step-sub"></div>
+                </div>
+                <button class="tb-reset" onclick="resetToUpload()">↩ NEW FILE</button>
+            </div>
+        </div>
+
+        <div id="hint-box">
+            <div><span class="hint-key">LMB</span> drag — orbit</div>
+            <div><span class="hint-key">Scroll</span> — zoom</div>
+            <div><span class="hint-key">RMB</span> drag — pan</div>
+            <div><span class="hint-key">← →</span> — step</div>
+            <div><span class="hint-key">Space</span> — play</div>
+        </div>
+
+        <div id="dir-indicator">
+            <div class="dir-title">APPROACH AXIS</div>
+            <div class="dir-arrow" id="dir-arrow">↑</div>
+            <div class="dir-vec" id="dir-vec">[0, 1, 0]</div>
+            <div class="dir-partname" id="dir-partname"></div>
+        </div>
+
+        <div id="bottom-bar">
+            <button class="ctrl-btn" id="btn-prev" onclick="stepBy(-1)">◀ PREV</button>
+            <button class="ctrl-btn play-btn" id="btn-play" onclick="togglePlay()">PLAY</button>
+            <button class="ctrl-btn" id="btn-next" onclick="stepBy(1)">NEXT ▶</button>
+
+            <div class="progress-wrap">
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+                </div>
+                <div class="progress-labels">
+                    <span id="prog-left">Step 0</span>
+                    <span id="prog-right">of 0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script>
+        // ════════════════════════════════════════════════════════════
+        //  HARDCODED PATHS
+        // ════════════════════════════════════════════════════════════
+        const ALL_JSON_URL = 'all.json';
+        const GLB_DIR = 'glb/';
+        const GLB_FILES = [
+            'Pin 3L', 'axle16', 'axlepeg', 'beam15', 'beam5x15',
+            'longpeg', 'peg', 'perpendikular axle joiner', 'stick'
+        ];
+
+        // ════════════════════════════════════════════════════════════
+        //  FILE LOADING
+        // ════════════════════════════════════════════════════════════
+        let sceneData = null, allData = null;
+        let sceneFile = null;
+        let glbBuffers = {};   // { partType: ArrayBuffer }
+        let glbCache = {};     // { partType: THREE.Group } — parsed GLB scenes
+        let allLoaded = false;
+        let glbLoaded = false;
+
+        // ── Auto-load all.json and GLBs on page load ──
+        (async function autoLoad() {
+            // Fetch all.json
+            try {
+                const resp = await fetch(ALL_JSON_URL);
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                allData = await resp.json();
+                allLoaded = true;
+                document.getElementById('all-status').innerHTML =
+                    `<span class="file-tag">✓</span> all.json loaded (${Object.keys(allData).length} parts)`;
+            } catch (e) {
+                document.getElementById('all-status').innerHTML =
+                    `<span style="color:var(--red)">✗</span> Failed to load all.json: ${e.message}`;
+            }
+
+            // Fetch all GLB files in parallel
+            let glbCount = 0;
+            try {
+                const promises = GLB_FILES.map(async (name) => {
+                    const url = GLB_DIR + encodeURIComponent(name) + '.glb';
+                    const resp = await fetch(url);
+                    if (!resp.ok) throw new Error(`${name}.glb: HTTP ${resp.status}`);
+                    glbBuffers[name] = await resp.arrayBuffer();
+                    glbCount++;
+                    document.getElementById('glb-status').innerHTML =
+                        `<span class="anim-dot"></span> Loading GLBs... ${glbCount}/${GLB_FILES.length}`;
+                });
+                await Promise.all(promises);
+                glbLoaded = true;
+                document.getElementById('glb-status').innerHTML =
+                    `<span class="file-tag">✓</span> ${GLB_FILES.length} GLB models loaded`;
+            } catch (e) {
+                document.getElementById('glb-status').innerHTML =
+                    `<span style="color:var(--red)">✗</span> GLB load error: ${e.message}`;
+            }
+
+            checkReady();
+        })();
+
+        // ── Scene JSON upload (user-provided) ──
+        function dzDrag(e, which) {
+            e.preventDefault();
+            document.getElementById('dz-' + which).classList.add('drag-over');
+        }
+        function dzLeave(which) {
+            document.getElementById('dz-' + which).classList.remove('drag-over');
+        }
+        function dzDrop(e, which) {
+            e.preventDefault();
+            dzLeave(which);
+            const file = e.dataTransfer.files[0];
+            if (file) loadFile(file);
+        }
+        function fileChosen(e, which) {
+            const file = e.target.files[0];
+            if (file) loadFile(file);
+        }
+
+        async function loadDemoScene() {
+            try {
+                const resp = await fetch('json/lego_scene_2026-05-15T11-11-16.json');
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const parsed = await resp.json();
+                if (parsed && parsed.steps) {
+                    parsed.steps = parsed.steps.filter(s => s.action === 'add');
+                }
+                sceneData = parsed;
+                sceneFile = 'Live Demo Scene';
+                document.getElementById('scene-name').innerHTML =
+                    `<span class="file-tag">✓</span> ${sceneFile}`;
+                document.getElementById('err-msg').textContent = '';
+                checkReady();
+            } catch (e) {
+                document.getElementById('err-msg').textContent = '✗ Failed to load demo: ' + e.message;
+            }
+        }
+
+        function loadFile(file) {
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    if (parsed && parsed.steps) {
+                        parsed.steps = parsed.steps.filter(s => s.action === 'add');
+                    }
+                    sceneData = parsed;
+                    sceneFile = file.name;
+                    document.getElementById('scene-name').innerHTML =
+                        `<span class="file-tag">✓</span> ${file.name}`;
+                    document.getElementById('err-msg').textContent = '';
+                    checkReady();
+                } catch (e) {
+                    document.getElementById('err-msg').textContent = '✗ Invalid JSON: ' + e.message;
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function checkReady() {
+            const btn = document.getElementById('start-btn');
+            if (sceneData && allLoaded && glbLoaded) btn.classList.add('ready');
+            else btn.classList.remove('ready');
+        }
+
+        function resetToUpload() {
+            stopPlay();
+            teardownSim();
+
+            // Reset scene data so user must re-upload a file
+            sceneData = null;
+            sceneFile = null;
+            document.getElementById('scene-name').innerHTML = 'lego_scene_*.json — drop or click';
+            document.getElementById('err-msg').textContent = '';
+
+            // Reset start button — it was left as "LOADING MODELS..." after a successful start
+            const startBtn = document.getElementById('start-btn');
+            startBtn.textContent = 'START SIMULATION';
+            startBtn.style.pointerEvents = '';
+            startBtn.classList.remove('ready');
+
+            document.getElementById('upload-screen').classList.remove('hidden');
+            document.getElementById('upload-screen').style.opacity = '1';
+            document.getElementById('upload-screen').style.pointerEvents = '';
+            document.getElementById('viewer-screen').classList.remove('active');
+        }
+
+        // ════════════════════════════════════════════════════════════
+        //  THREE.JS GLOBALS
+        // ════════════════════════════════════════════════════════════
+        let renderer, camera, threeScene;
+        let meshes = {}, geoCache = {}, matCache = {};
+        let animReqId = null;
+
+        // Orbit state
+        let orb = { r: 220, phi: 0.75, theta: 0.55 };
+        let orb_target = new THREE.Vector3(0, 20, -20);
+        let mouse = { down: false, rdown: false, x: 0, y: 0 };
+
+        // Sim state
+        let currentStep = -1;
+        let addedParts = new Set();
+        let isPlaying = false;
+        let playTimer = null;
+        let isAnimating = false;
+        let partAddedAt = {};
+
+        // Anim config
+        const ANIM_DURATION = 2400;
+        const ANIM_OFFSET = 70;
+        const PLAY_DELAY = 3400; // duration + buffer
+
+        // ════════════════════════════════════════════════════════════
+        //  SIM START / TEARDOWN
+        // ════════════════════════════════════════════════════════════
+        async function startSim() {
+            if (!sceneData || !allLoaded || !glbLoaded) return;
+            const err = validateData();
+            if (err) { document.getElementById('err-msg').textContent = '✗ ' + err; return; }
+
+            // Parse all GLB files
+            const startBtn = document.getElementById('start-btn');
+            startBtn.textContent = 'LOADING MODELS...';
+            startBtn.style.pointerEvents = 'none';
+            try {
+                await parseAllGLBs();
+            } catch (e) {
+                document.getElementById('err-msg').textContent = '✗ GLB parse error: ' + e.message;
+                startBtn.textContent = 'START SIMULATION';
+                startBtn.style.pointerEvents = '';
+                return;
+            }
+
+            // Fade out upload screen
+            const us = document.getElementById('upload-screen');
+            us.style.transition = 'opacity 0.5s ease';
+            us.style.opacity = '0';
+            us.style.pointerEvents = 'none';
+            setTimeout(() => us.classList.add('hidden'), 500);
+
+            document.getElementById('viewer-screen').classList.add('active');
+
+            buildPartAddedAt();
+            initThree();
+            updateUI();
+        }
+
+        function validateData() {
+            if (!sceneData.instances) return 'Scene JSON missing "instances"';
+            if (!sceneData.steps) return 'Scene JSON missing "steps"';
+            if (!sceneData.connections) return 'Scene JSON missing "connections"';
+            // Check all part types exist in allData
+            const missing = [];
+            for (const inst of sceneData.instances) {
+                if (!allData[inst.type]) missing.push(inst.type);
+            }
+            if (missing.length) {
+                const unique = [...new Set(missing)];
+                return `Part types not found in metadata JSON: ${unique.join(', ')}`;
+            }
+            // Check GLB buffers exist for all part types used in scene
+            const missingGlb = [];
+            const partTypes = [...new Set(sceneData.instances.map(i => i.type))];
+            for (const type of partTypes) {
+                if (!glbBuffers[type]) missingGlb.push(type);
+            }
+            if (missingGlb.length) {
+                return `Missing GLB files for: ${missingGlb.join(', ')}. Make sure the glb/ folder has them.`;
+            }
+            return null;
+        }
+
+        async function parseAllGLBs() {
+            const loader = new THREE.GLTFLoader();
+            const partTypes = [...new Set(sceneData.instances.map(i => i.type))];
+            const promises = partTypes.map(type => {
+                return new Promise((resolve, reject) => {
+                    const buffer = glbBuffers[type];
+                    if (!buffer) { reject(new Error(`No GLB for "${type}"`)); return; }
+                    loader.parse(buffer.slice(0), '', (gltf) => {
+                        glbCache[type] = gltf.scene;
+                        resolve();
+                    }, (err) => {
+                        reject(new Error(`Failed to parse "${type}.glb": ${err.message}`));
+                    });
+                });
+            });
+            await Promise.all(promises);
+        }
+
+        function teardownSim() {
+            if (animReqId) { cancelAnimationFrame(animReqId); animReqId = null; }
+            meshes = {}; geoCache = {}; matCache = {};
+            glbCache = {};
+            addedParts = new Set();
+            currentStep = -1;
+            partAddedAt = {};
+            if (threeScene) {
+                while (threeScene.children.length > 0) threeScene.remove(threeScene.children[0]);
+            }
+        }
+
+        function buildPartAddedAt() {
+            partAddedAt = {};
+            sceneData.steps.forEach((step, idx) => {
+                if (step.action === 'add') partAddedAt[step.part] = idx;
+            });
+        }
+
+        // ════════════════════════════════════════════════════════════
+        //  THREE.JS INIT
+        // ════════════════════════════════════════════════════════════
+        function initThree() {
+            const canvas = document.getElementById('three-canvas');
+            if (!renderer) {
+                renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                renderer.shadowMap.enabled = true;
+                renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+                renderer.setClearColor(0x8e867d);
+                renderer.outputEncoding = THREE.sRGBEncoding;
+            }
+
+            threeScene = new THREE.Scene();
+            threeScene.fog = new THREE.FogExp2(0x080b10, 0.0028);
+
+            // Auto-compute scene center from instances
+            const positions = sceneData.instances.map(i => i.position);
+            const cx = avg(positions.map(p => p[0]));
+            const cy = avg(positions.map(p => p[1]));
+            const cz = avg(positions.map(p => p[2]));
+            orb_target.set(cx, cy, cz);
+
+            // Compute scene spread for camera distance
+            const spread = Math.max(
+                maxOf(positions.map(p => Math.abs(p[0] - cx))),
+                maxOf(positions.map(p => Math.abs(p[1] - cy))),
+                maxOf(positions.map(p => Math.abs(p[2] - cz)))
+            );
+            orb.r = Math.max(120, spread * 3.5);
+
+            // Lights
+            const ambient = new THREE.AmbientLight(0x1a2535, 2.2);
+            threeScene.add(ambient);
+
+            const sun = new THREE.DirectionalLight(0xffffff, 3.5);
+            sun.position.set(80, 130, 60);
+            sun.castShadow = true;
+            sun.shadow.mapSize.set(2048, 2048);
+            sun.shadow.camera.near = 1; sun.shadow.camera.far = 1000;
+            sun.shadow.camera.left = sun.shadow.camera.bottom = -200;
+            sun.shadow.camera.right = sun.shadow.camera.top = 200;
+            threeScene.add(sun);
+
+            const fill = new THREE.DirectionalLight(0x4a9eff, 0.8);
+            fill.position.set(-60, 30, -80);
+            threeScene.add(fill);
+
+            // Grid
+            const grid = new THREE.GridHelper(400, 40, 0xfdfdfd, 0x0f1820);
+            grid.position.set(cx, cy - 20, cz);
+            threeScene.add(grid);
+
+            // Camera
+            if (!camera) {
+                camera = new THREE.PerspectiveCamera(45, 1, 0.1, 3000);
+            }
+            updateCamera();
+            onResize();
+
+            // Events
+            canvas.addEventListener('mousedown', onMouseDown);
+            canvas.addEventListener('contextmenu', e => e.preventDefault());
+            canvas.addEventListener('wheel', onWheel, { passive: true });
+            window.addEventListener('mouseup', onMouseUp);
+            window.addEventListener('mousemove', onMouseMove);
+            window.addEventListener('resize', onResize);
+            document.addEventListener('keydown', onKey);
+
+            animLoop();
+        }
+
+        function avg(arr) { return arr.reduce((a, b) => a + b, 0) / arr.length; }
+        function maxOf(arr) { return Math.max(...arr); }
+
+        function onResize() {
+            if (!renderer || !camera) return;
+            const w = window.innerWidth, h = window.innerHeight;
+            renderer.setSize(w, h);
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+        }
+
+        function updateCamera() {
+            if (!camera) return;
+            const { r, phi, theta } = orb;
+            camera.position.set(
+                orb_target.x + r * Math.sin(phi) * Math.sin(theta),
+                orb_target.y + r * Math.cos(phi),
+                orb_target.z + r * Math.sin(phi) * Math.cos(theta)
+            );
+            camera.lookAt(orb_target);
+        }
+
+        // ── Mouse controls ──
+        function onMouseDown(e) {
+            if (e.button === 0) mouse.down = true;
+            if (e.button === 2) mouse.rdown = true;
+            mouse.x = e.clientX; mouse.y = e.clientY;
+        }
+        function onMouseUp() { mouse.down = false; mouse.rdown = false; }
+        function onMouseMove(e) {
+            const dx = e.clientX - mouse.x, dy = e.clientY - mouse.y;
+            mouse.x = e.clientX; mouse.y = e.clientY;
+            if (mouse.down) {
+                orb.theta -= dx * 0.004;
+                orb.phi = Math.max(0.05, Math.min(Math.PI - 0.05, orb.phi - dy * 0.004));
+                updateCamera();
+            }
+            if (mouse.rdown) {
+                // Use camera's actual right and up vectors for screen-space panning
+                const right = new THREE.Vector3();
+                const up = new THREE.Vector3();
+                camera.matrixWorld.extractBasis(right, up, new THREE.Vector3());
+                // Scale pan speed by distance for consistent feel
+                const panScale = orb.r * 0.0004;
+                orb_target.addScaledVector(right, -dx * panScale);
+                orb_target.addScaledVector(up, dy * panScale);
+                updateCamera();
+            }
+        }
+        function onWheel(e) {
+            orb.r = Math.max(30, Math.min(800, orb.r + e.deltaY * 0.18));
+            updateCamera();
+        }
+        function onKey(e) {
+            if (e.key === 'ArrowRight') stepBy(1);
+            else if (e.key === 'ArrowLeft') stepBy(-1);
+            else if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+        }
+
+        // ════════════════════════════════════════════════════════════
+        //  DIRECTION ALGORITHM
+        // ════════════════════════════════════════════════════════════
+        /**
+         * Determine approach direction for a part:
+         *   1. Find the axis from the nearest connector or explicit connection
+         *   2. Force the sign using the instance's "direction" field:
+         *      "pos" → positive (+1,0,0 / 0,+1,0 / 0,0,+1)
+         *      "neg" → negative (-1,0,0 / 0,-1,0 / 0,0,-1)
+         */
+
+        /** Force direction sign based on instance "direction" field */
+        function applyDirectionSign(dir, partId) {
+            const inst = getInstance(partId);
+            if (!inst || !inst.direction) return dir;
+
+            const isPos = (inst.direction === 'pos');
+            const ax = Math.abs(dir.x), ay = Math.abs(dir.y), az = Math.abs(dir.z);
+
+            // Find the dominant axis and set its sign
+            if (ax >= ay && ax >= az) {
+                // X-dominant
+                dir.set(isPos ? ax : -ax, 0, 0);
+            } else if (ay >= ax && ay >= az) {
+                // Y-dominant
+                dir.set(0, isPos ? ay : -ay, 0);
+            } else {
+                // Z-dominant
+                dir.set(0, 0, isPos ? az : -az);
+            }
+            return dir.normalize();
+        }
+
+        function getApproachDir(partId, stepIdx) {
+            let rawDir = null;
+            let targetId = null;
+            let connName = null;
+
+            // ── Method 1: Use explicit connection graph ──
+            for (const conn of sceneData.connections) {
+                const fp = conn.from.part, tp = conn.to.part;
+                const fConn = conn.from.hole || conn.from.end;
+                const tConn = conn.to.hole || conn.to.end;
+
+                let tgtPartId = null, tgtConnName = null;
+
+                if (fp === partId &&
+                    partAddedAt[tp] !== undefined && partAddedAt[tp] < stepIdx) {
+                    tgtPartId = tp;
+                    tgtConnName = tConn;
+                } else if (tp === partId &&
+                    partAddedAt[fp] !== undefined && partAddedAt[fp] < stepIdx) {
+                    tgtPartId = fp;
+                    tgtConnName = fConn;
+                }
+
+                if (!tgtPartId) continue;
+
+                const worldDir = connWorldDir(tgtPartId, tgtConnName);
+                if (worldDir) {
+                    rawDir = worldDir;
+                    targetId = tgtPartId;
+                    connName = tgtConnName;
+                    break;
+                }
+            }
+
+            // ── Method 2: Nearest connection point on any placed part ──
+            if (!rawDir) {
+                const inst = getInstance(partId);
+                if (!inst) return { dir: new THREE.Vector3(0, 1, 0), targetId: null, connName: null };
+
+                const myPos = new THREE.Vector3(...inst.position);
+                let bestDist = Infinity;
+
+                for (const [pid,] of Object.entries(meshes)) {
+                    if (pid === partId) continue;
+                    if (partAddedAt[pid] === undefined || partAddedAt[pid] >= stepIdx) continue;
+
+                    const placedInst = getInstance(pid);
+                    if (!placedInst) continue;
+                    const meta = allData[placedInst.type];
+                    if (!meta || !meta.connections) continue;
+
+                    const placedPos = new THREE.Vector3(...placedInst.position);
+                    const euler = new THREE.Euler(...placedInst.rotation, 'XYZ');
+                    const quat = new THREE.Quaternion().setFromEuler(euler);
+
+                    for (const cp of meta.connections) {
+                        const cpPos = new THREE.Vector3(...cp.position);
+                        cpPos.applyQuaternion(quat);
+                        cpPos.add(placedPos);
+
+                        const dist = myPos.distanceTo(cpPos);
+                        if (dist < bestDist) {
+                            bestDist = dist;
+                            const localDir = getConnDir(cp);
+                            if (localDir) {
+                                const dirQuat = new THREE.Quaternion().setFromEuler(
+                                    new THREE.Euler(...placedInst.rotation, 'XYZ')
+                                );
+                                localDir.applyQuaternion(dirQuat);
+                                rawDir = localDir.normalize();
+                                targetId = pid;
+                                connName = cp.name;
+                            }
+                        }
+                    }
+                }
+            }
+
+            // ── Method 3: Use own first connector direction ──
+            if (!rawDir) {
+                const inst = getInstance(partId);
+                if (inst) {
+                    const meta = allData[inst.type];
+                    if (meta && meta.connections && meta.connections.length > 0) {
+                        for (const cp of meta.connections) {
+                            const localDir = getConnDir(cp);
+                            if (localDir) {
+                                const euler = new THREE.Euler(...inst.rotation, 'XYZ');
+                                const quat = new THREE.Quaternion().setFromEuler(euler);
+                                localDir.applyQuaternion(quat);
+                                rawDir = localDir.normalize();
+                                connName = cp.name;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Default fallback
+            if (!rawDir) rawDir = new THREE.Vector3(0, 1, 0);
+
+            // ── Apply sign from instance "direction" field ──
+            // "pos" → positive component, "neg" → negative component
+            const finalDir = applyDirectionSign(rawDir, partId);
+
+            return { dir: finalDir, targetId, connName };
+        }
+
+        /** World-space direction of a specific connection point on an already-placed part */
+        function connWorldDir(partId, connName) {
+            const inst = getInstance(partId);
+            if (!inst) return null;
+            const meta = allData[inst.type];
+            if (!meta) return null;
+            const cp = findConn(meta.connections, connName);
+            if (!cp) return null;
+            const localDir = getConnDir(cp);
+            if (!localDir) return null;
+            const euler = new THREE.Euler(...inst.rotation, 'XYZ');
+            const quat = new THREE.Quaternion().setFromEuler(euler);
+            localDir.applyQuaternion(quat);
+            return localDir.normalize();
+        }
+
+        /** Extract direction vector from a connection point object (handles both 'directions' array and 'direction' scalar) */
+        function getConnDir(cp) {
+            if (cp.directions && cp.directions[0]) return new THREE.Vector3(...cp.directions[0]);
+            if (cp.direction) return new THREE.Vector3(...cp.direction);
+            return null;
+        }
+
+        /** Find a connection by name in an array */
+        function findConn(connsArray, name) {
+            return connsArray.find(c => c.name === name) || null;
+        }
+
+        function getInstance(partId) {
+            return sceneData.instances.find(i => i.id === partId) || null;
+        }
+
+        // ════════════════════════════════════════════════════════════
+        //  PART COLORS
+        // ════════════════════════════════════════════════════════════
+        const PALETTE = [
+            0xE3000B, 0x1565C0, 0x2E7D32, 0xF57C00, 0x6A1B9A,
+            0x00838F, 0xAD1457, 0x37474F, 0x4E342E, 0x1B5E20,
+        ];
+        const typeColorMap = {};
+        let paletteIdx = 0;
+
+        function getTypeColor(type) {
+            const known = {
+                'stick': 0xE3000B,
+                'peg': 0xFFD700,
+                'axle16': 0x9E9E9E,
+                'beam15': 0x1565C0,
+                'beam5x15': 0x2E7D32,
+                'perpendikular axle joiner': 0xF57C00,
+                'Pin 3L': 0xAD1457,
+                'axlepeg': 0x6A1B9A,
+                'longpeg': 0x00838F,
+            };
+            if (known[type]) return known[type];
+            if (!typeColorMap[type]) {
+                typeColorMap[type] = PALETTE[paletteIdx % PALETTE.length];
+                paletteIdx++;
+            }
+            return typeColorMap[type];
+        }
+
+        // ════════════════════════════════════════════════════════════
+        //  MESH CREATION (GLB-based)
+        // ════════════════════════════════════════════════════════════
+        function createMesh(inst) {
+            const source = glbCache[inst.type];
+            let group;
+
+            if (source) {
+                // Clone the loaded GLB scene
+                group = source.clone(true);
+                // Ensure all child meshes have proper materials and shadows
+                group.traverse(child => {
+                    if (child.isMesh) {
+                        // Clone material so we can tint/flash per-instance
+                        child.material = child.material.clone();
+                        child.castShadow = true;
+                        child.receiveShadow = true;
+                    }
+                });
+            } else {
+                // Fallback to box if GLB not found (shouldn't happen after validation)
+                const meta = allData[inst.type];
+                const dims = meta && meta.transform ? meta.transform.dimensions : [5, 5, 5];
+                const geo = new THREE.BoxGeometry(...dims);
+                const mat = new THREE.MeshLambertMaterial({ color: getTypeColor(inst.type) });
+                const mesh = new THREE.Mesh(geo, mat);
+                mesh.castShadow = true;
+                mesh.receiveShadow = true;
+                group = new THREE.Group();
+                group.add(mesh);
+            }
+
+            group.position.set(...inst.position);
+            group.rotation.set(...inst.rotation, 'XYZ');
+            group.userData = { partId: inst.id, type: inst.type, origColor: getTypeColor(inst.type) };
+            return group;
+        }
+
+        /** Utility: set color on all meshes within a group */
+        function setGroupColor(group, hexColor) {
+            group.traverse(child => {
+                if (child.isMesh && child.material) {
+                    child.material.color.setHex(hexColor);
+                }
+            });
+        }
+
+        /** Utility: multiply color brightness on all meshes in group */
+        function brightenGroup(group, factor) {
+            group.traverse(child => {
+                if (child.isMesh && child.material) {
+                    child.material.emissive = child.material.emissive || new THREE.Color(0);
+                    child.material.emissiveIntensity = factor;
+                    child.material.emissive.copy(child.material.color);
+                }
+            });
+        }
+
+        function clearGroupEmissive(group) {
+            group.traverse(child => {
+                if (child.isMesh && child.material) {
+                    child.material.emissiveIntensity = 0;
+                }
+            });
+        }
+
+        // ════════════════════════════════════════════════════════════
+        //  STEP ENGINE
+        // ════════════════════════════════════════════════════════════
+        function applyStep(idx, animate) {
+            if (idx < 0 || idx >= sceneData.steps.length) return;
+            const step = sceneData.steps[idx];
+
+            if (step.action === 'add') {
+                const partId = step.part;
+
+                let mesh;
+                if (meshes[partId]) {
+                    meshes[partId].visible = true;
+                    addedParts.add(partId);
+                    if (!animate) return;   // already placed, no animation needed
+                    mesh = meshes[partId];  // reuse existing mesh for re-animation
+                } else {
+                    const inst0 = getInstance(partId);
+                    if (!inst0) return;
+                    mesh = createMesh(inst0);
+                    threeScene.add(mesh);
+                    meshes[partId] = mesh;
+                    addedParts.add(partId);
+                }
+
+                const inst = getInstance(partId);
+                if (!inst) return;
+
+                const finalPos = new THREE.Vector3(...inst.position);
+
+                if (animate) {
+                    const { dir, targetId, connName } = getApproachDir(partId, idx);
+
+                    // Show direction indicator
+                    showDirIndicator(dir, partId, connName);
+
+                    // Highlight bright (emissive glow)
+                    brightenGroup(mesh, 1.5);
+
+                    const startPos = finalPos.clone().addScaledVector(dir, ANIM_OFFSET);
+                    mesh.position.copy(startPos);
+
+                    const t0 = performance.now();
+                    isAnimating = true;
+
+                    function frame() {
+                        const t = Math.min(1, (performance.now() - t0) / ANIM_DURATION);
+                        const e = easeOutCubic(t);
+                        mesh.position.lerpVectors(startPos, finalPos, e);
+                        if (t < 1) {
+                            requestAnimationFrame(frame);
+                        } else {
+                            mesh.position.copy(finalPos);
+                            // Remove glow after brief highlight
+                            setTimeout(() => {
+                                clearGroupEmissive(mesh);
+                                isAnimating = false;
+                                hideDirIndicator();
+
+                                // Flash connected parts (since it has successfully connected!)
+                                if (sceneData.connections) {
+                                    sceneData.connections.forEach(conn => {
+                                        const fp = conn.from.part;
+                                        const tp = conn.to.part;
+                                        if (fp === partId || tp === partId) {
+                                            const otherId = (fp === partId) ? tp : fp;
+                                            if (addedParts.has(otherId)) {
+                                                const mOther = meshes[otherId];
+                                                if (mOther) {
+                                                    brightenGroup(mOther, 2.0);
+                                                    setTimeout(() => clearGroupEmissive(mOther), 300);
+                                                }
+                                            }
+                                        }
+                                    });
+                                }
+                            }, 300);
+                        }
+                    }
+                    requestAnimationFrame(frame);
+
+                } else {
+                    mesh.position.copy(finalPos);
+                }
+
+            } else if (step.action === 'connect') {
+                const conn = sceneData.connections[step.connection_index];
+                if (!conn || !animate) return;
+                // Flash both parts bright then restore
+                [conn.from.part, conn.to.part].forEach(pid => {
+                    const m = meshes[pid];
+                    if (!m) return;
+                    brightenGroup(m, 2.0);
+                    setTimeout(() => { clearGroupEmissive(m); }, 200);
+                });
+            }
+        }
+
+        function unapplyStep(idx) {
+            if (idx < 0 || idx >= sceneData.steps.length) return;
+            const step = sceneData.steps[idx];
+            if (step.action === 'add') {
+                const m = meshes[step.part];
+                if (m) { m.visible = false; }
+                addedParts.delete(step.part);
+            }
+        }
+
+        function stepBy(delta) {
+            if (isAnimating && delta > 0) return;
+            const newStep = currentStep + delta;
+            if (newStep < -1 || newStep >= sceneData.steps.length) return;
+
+            if (delta > 0) {
+                for (let i = currentStep + 1; i <= newStep; i++) applyStep(i, i === newStep);
+            } else {
+                for (let i = currentStep; i > newStep; i--) unapplyStep(i);
+                if (newStep >= 0) applyStep(newStep, false);
+            }
+            currentStep = newStep;
+            updateUI();
+        }
+
+        // ════════════════════════════════════════════════════════════
+        //  DIRECTION INDICATOR UI
+        // ════════════════════════════════════════════════════════════
+        const ARROWS = {
+            'x+': '→', 'x-': '←',
+            'y+': '↑', 'y-': '↓',
+            'z+': '↗', 'z-': '↙',
+        };
+        function showDirIndicator(dir, partId, connName) {
+            const d = document.getElementById('dir-indicator');
+            const inst = getInstance(partId);
+            // Dominant axis
+            const ax = Math.abs(dir.x), ay = Math.abs(dir.y), az = Math.abs(dir.z);
+            let arrow = '↗';
+            if (ax > ay && ax > az) arrow = dir.x > 0 ? '→' : '←';
+            else if (ay > ax && ay > az) arrow = dir.y > 0 ? '↑' : '↓';
+            else arrow = dir.z > 0 ? '↗' : '↙';
+
+            document.getElementById('dir-arrow').textContent = arrow;
+            document.getElementById('dir-vec').textContent =
+                `[${dir.x.toFixed(1)}, ${dir.y.toFixed(1)}, ${dir.z.toFixed(1)}]`;
+            document.getElementById('dir-partname').textContent =
+                (inst ? inst.type : partId) + (connName ? `\n${connName}` : '');
+            d.classList.add('visible');
+        }
+        function hideDirIndicator() {
+            document.getElementById('dir-indicator').classList.remove('visible');
+        }
+
+        function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+        // ════════════════════════════════════════════════════════════
+        //  PLAY / PAUSE
+        // ════════════════════════════════════════════════════════════
+        function togglePlay() {
+            if (!sceneData) return;
+            isPlaying = !isPlaying;
+            const btn = document.getElementById('btn-play');
+            if (isPlaying) {
+                btn.textContent = 'PAUSE'; btn.classList.add('paused');
+                autoAdvance();
+            } else {
+                btn.textContent = 'PLAY'; btn.classList.remove('paused');
+                clearTimeout(playTimer);
+            }
+        }
+        function stopPlay() {
+            isPlaying = false;
+            clearTimeout(playTimer);
+            const btn = document.getElementById('btn-play');
+            if (btn) { btn.textContent = 'PLAY'; btn.classList.remove('paused'); }
+        }
+        function autoAdvance() {
+            if (!isPlaying) return;
+            if (currentStep >= sceneData.steps.length - 1) {
+                stopPlay(); return;
+            }
+            stepBy(1);
+            playTimer = setTimeout(autoAdvance, PLAY_DELAY);
+        }
+
+        // ════════════════════════════════════════════════════════════
+        //  UI UPDATE
+        // ════════════════════════════════════════════════════════════
+        function updateUI() {
+            if (!sceneData) return;
+            const total = sceneData.steps.length;
+            const s = currentStep;
+
+            document.getElementById('hud-parts').textContent = addedParts.size;
+            document.getElementById('hud-step').textContent =
+                s < 0 ? '—' : `${s + 1}`;
+
+            const pct = total > 0 ? ((s + 1) / total) * 100 : 0;
+            document.getElementById('progress-fill').style.width = `${pct}%`;
+            document.getElementById('prog-left').textContent = `Step ${Math.max(0, s + 1)}`;
+            document.getElementById('prog-right').textContent = `of ${total}`;
+
+            document.getElementById('btn-prev').disabled = s <= -1;
+            document.getElementById('btn-next').disabled = s >= total - 1;
+
+            if (s < 0) {
+                document.getElementById('step-badge').textContent = 'READY';
+                document.getElementById('step-badge').className = 'step-badge';
+                document.getElementById('step-desc').textContent = 'Press NEXT or PLAY to start';
+                document.getElementById('step-sub').textContent = '';
+                return;
+            }
+
+            const step = sceneData.steps[s];
+            if (step.action === 'add') {
+                const inst = getInstance(step.part);
+                document.getElementById('step-badge').textContent = 'ADD';
+                document.getElementById('step-badge').className = 'step-badge';
+                document.getElementById('step-desc').textContent =
+                    inst ? inst.type.toUpperCase() : step.part;
+                document.getElementById('step-sub').textContent = step.part;
+            } else {
+                const conn = sceneData.connections[step.connection_index];
+                document.getElementById('step-badge').textContent = 'CONNECT';
+                document.getElementById('step-badge').className = 'step-badge connect-badge';
+                if (conn) {
+                    const fh = conn.from.hole || conn.from.end;
+                    const th = conn.to.hole || conn.to.end;
+                    document.getElementById('step-desc').textContent =
+                        `${conn.from.part} → ${conn.to.part}`;
+                    document.getElementById('step-sub').textContent =
+                        `[${fh}] → [${th}]`;
+                }
+            }
+        }
+
+        // ════════════════════════════════════════════════════════════
+        //  RENDER LOOP
+        // ════════════════════════════════════════════════════════════
+        function animLoop() {
+            animReqId = requestAnimationFrame(animLoop);
+            if (renderer && threeScene && camera) renderer.render(threeScene, camera);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,882 @@
+{
+    "instances": [
+        {
+            "id": "stick_1",
+            "type": "stick",
+            "position": [
+                -11.882751,
+                31.75,
+                -20.195347
+            ],
+            "rotation": [
+                1.570796,
+                0,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "peg_1",
+            "type": "peg",
+            "position": [
+                -4.743245,
+                16.795012,
+                -20.819042
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "peg_2",
+            "type": "peg",
+            "position": [
+                -14.708481,
+                11.802265,
+                -15.826291
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "peg_3",
+            "type": "peg",
+            "position": [
+                -4.74324,
+                46.751523,
+                -20.819038
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "peg_4",
+            "type": "peg",
+            "position": [
+                -14.681216,
+                46.778305,
+                -15.826286
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "stick_2",
+            "type": "stick",
+            "position": [
+                -7.541379,
+                31.776782,
+                -16.449977
+            ],
+            "rotation": [
+                4.712389,
+                3.141593,
+                6.283185
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "axle16_1",
+            "type": "axle16",
+            "position": [
+                -4.74308,
+                26.780516,
+                -21.089147
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "perpendikular axle joiner_1",
+            "type": "perpendikular axle joiner",
+            "position": [
+                -4.736104,
+                24.556311,
+                11.331945
+            ],
+            "rotation": [
+                1.570796,
+                0,
+                1.570796
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "perpendikular axle joiner_2",
+            "type": "perpendikular axle joiner",
+            "position": [
+                -4.736104,
+                24.556311,
+                -48.668062
+            ],
+            "rotation": [
+                1.570796,
+                0,
+                1.570796
+            ],
+            "direction": "neg"
+        },
+        {
+            "id": "peg_5",
+            "type": "peg",
+            "position": [
+                -1.894866,
+                21.853911,
+                11.332117
+            ],
+            "rotation": [
+                0,
+                -1.570796,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "peg_6",
+            "type": "peg",
+            "position": [
+                -1.894866,
+                21.853911,
+                -48.667883
+            ],
+            "rotation": [
+                0,
+                -1.570796,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "beam15_1",
+            "type": "beam15",
+            "position": [
+                0.953959,
+                21.853911,
+                -18.66772
+            ],
+            "rotation": [
+                1.570796,
+                1.570796,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "peg_7",
+            "type": "peg",
+            "position": [
+                3.802784,
+                21.853911,
+                1.332123
+            ],
+            "rotation": [
+                0,
+                -1.570796,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "peg_8",
+            "type": "peg",
+            "position": [
+                3.802784,
+                21.853911,
+                -23.66787
+            ],
+            "rotation": [
+                0,
+                -1.570796,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "beam15_2",
+            "type": "beam15",
+            "position": [
+                6.651609,
+                21.853911,
+                -18.66772
+            ],
+            "rotation": [
+                0,
+                1.570796,
+                1.570796
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "axle16_2",
+            "type": "axle16",
+            "position": [
+                3.532678,
+                21.853911,
+                16.332288
+            ],
+            "rotation": [
+                0,
+                1.570796,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "axle16_3",
+            "type": "axle16",
+            "position": [
+                3.533177,
+                21.843157,
+                -53.659052
+            ],
+            "rotation": [
+                0,
+                1.570796,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "Pin 3L_1",
+            "type": "Pin 3L",
+            "position": [
+                25.957363,
+                21.853911,
+                16.332288
+            ],
+            "rotation": [
+                0,
+                1.570796,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "Pin 3L_2",
+            "type": "Pin 3L",
+            "position": [
+                26.655009,
+                21.853911,
+                -53.667724
+            ],
+            "rotation": [
+                0,
+                1.570796,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "Pin 3L_3",
+            "type": "Pin 3L",
+            "position": [
+                -24.042648,
+                21.853911,
+                16.332288
+            ],
+            "rotation": [
+                0,
+                1.570796,
+                0
+            ],
+            "direction": "neg"
+        },
+        {
+            "id": "Pin 3L_4",
+            "type": "Pin 3L",
+            "position": [
+                -24.042149,
+                21.843157,
+                -53.659052
+            ],
+            "rotation": [
+                0,
+                1.570796,
+                0
+            ],
+            "direction": "neg"
+        },
+        {
+            "id": "beam5x15_1",
+            "type": "beam5x15",
+            "position": [
+                31.014818,
+                11.854401,
+                -18.659205
+            ],
+            "rotation": [
+                -1.570796,
+                1.570796,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "beam5x15_2",
+            "type": "beam5x15",
+            "position": [
+                -28.985195,
+                11.854401,
+                -18.659205
+            ],
+            "rotation": [
+                -1.570796,
+                1.570796,
+                0
+            ],
+            "direction": "neg"
+        },
+        {
+            "id": "peg_9",
+            "type": "peg",
+            "position": [
+                30.88484,
+                11.873993,
+                -56.507771
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "direction": "neg"
+        },
+        {
+            "id": "peg_10",
+            "type": "peg",
+            "position": [
+                -29.115173,
+                11.873993,
+                -56.507771
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "direction": "neg"
+        },
+        {
+            "id": "peg_11",
+            "type": "peg",
+            "position": [
+                -29.11518,
+                11.873993,
+                19.181075
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "peg_12",
+            "type": "peg",
+            "position": [
+                30.884833,
+                11.873993,
+                19.181075
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "beam15_3",
+            "type": "beam15",
+            "position": [
+                0.884996,
+                11.873993,
+                22.0299
+            ],
+            "rotation": [
+                3.141593,
+                3.141593,
+                1.570796
+            ],
+            "direction": "pos"
+        },
+        {
+            "id": "beam15_4",
+            "type": "beam15",
+            "position": [
+                0.885003,
+                11.873993,
+                -59.356596
+            ],
+            "rotation": [
+                0,
+                0,
+                1.570796
+            ],
+            "direction": "neg"
+        }
+    ],
+    "connections": [
+        {
+            "from": {
+                "part": "peg_3",
+                "end": "point2"
+            },
+            "to": {
+                "part": "stick_1",
+                "hole": "conn_hole_1"
+            }
+        },
+        {
+            "from": {
+                "part": "stick_2",
+                "hole": "conn_hole_1"
+            },
+            "to": {
+                "part": "peg_4",
+                "end": "point1"
+            }
+        },
+        {
+            "from": {
+                "part": "axle16_1",
+                "end": "axle_point_9"
+            },
+            "to": {
+                "part": "stick_1",
+                "hole": "conn_hole_4"
+            }
+        },
+        {
+            "from": {
+                "part": "perpendikular axle joiner_1",
+                "hole": "conn_axle_hole_1"
+            },
+            "to": {
+                "part": "axle16_1",
+                "end": "axle_point_2"
+            }
+        },
+        {
+            "from": {
+                "part": "peg_5",
+                "end": "point1"
+            },
+            "to": {
+                "part": "perpendikular axle joiner_1",
+                "hole": "conn_hole_1"
+            }
+        },
+        {
+            "from": {
+                "part": "perpendikular axle joiner_2",
+                "hole": "conn_axle_hole_1"
+            },
+            "to": {
+                "part": "axle16_1",
+                "end": "axle_point_14"
+            }
+        },
+        {
+            "from": {
+                "part": "beam15_1",
+                "hole": "conn_hole_2"
+            },
+            "to": {
+                "part": "peg_5",
+                "end": "point2"
+            }
+        },
+        {
+            "from": {
+                "part": "beam15_1",
+                "hole": "conn_hole_14"
+            },
+            "to": {
+                "part": "peg_6",
+                "end": "point2"
+            }
+        },
+        {
+            "from": {
+                "part": "peg_7",
+                "end": "point1"
+            },
+            "to": {
+                "part": "beam15_1",
+                "hole": "conn_hole_4"
+            }
+        },
+        {
+            "from": {
+                "part": "peg_8",
+                "end": "point1"
+            },
+            "to": {
+                "part": "beam15_1",
+                "hole": "conn_hole_9"
+            }
+        },
+        {
+            "from": {
+                "part": "beam15_2",
+                "hole": "conn_hole_9"
+            },
+            "to": {
+                "part": "peg_8",
+                "end": "point2"
+            }
+        },
+        {
+            "from": {
+                "part": "axle16_2",
+                "end": "axle_point_9"
+            },
+            "to": {
+                "part": "beam15_1",
+                "hole": "conn_hole_1"
+            }
+        },
+        {
+            "from": {
+                "part": "Pin 3L_3",
+                "hole": "conn_hole_1"
+            },
+            "to": {
+                "part": "axle16_2",
+                "end": "axle_point_14"
+            }
+        },
+        {
+            "from": {
+                "part": "Pin 3L_1",
+                "hole": "conn_hole_1"
+            },
+            "to": {
+                "part": "axle16_2",
+                "end": "axle_point_4"
+            }
+        },
+        {
+            "from": {
+                "part": "beam5x15_1",
+                "hole": "conn_hole_33"
+            },
+            "to": {
+                "part": "axle16_3",
+                "end": "axle_point_3"
+            }
+        },
+        {
+            "from": {
+                "part": "Pin 3L_4",
+                "hole": "conn_hole_1"
+            },
+            "to": {
+                "part": "axle16_3",
+                "end": "axle_point_14"
+            }
+        },
+        {
+            "from": {
+                "part": "beam5x15_2",
+                "hole": "conn_hole_33"
+            },
+            "to": {
+                "part": "axle16_3",
+                "end": "axle_point_15"
+            }
+        },
+        {
+            "from": {
+                "part": "peg_9",
+                "end": "point1"
+            },
+            "to": {
+                "part": "beam5x15_1",
+                "hole": "conn_hole_35"
+            }
+        },
+        {
+            "from": {
+                "part": "peg_10",
+                "end": "point1"
+            },
+            "to": {
+                "part": "beam5x15_2",
+                "hole": "conn_hole_35"
+            }
+        },
+        {
+            "from": {
+                "part": "peg_11",
+                "end": "point2"
+            },
+            "to": {
+                "part": "beam5x15_2",
+                "hole": "conn_hole_17"
+            }
+        },
+        {
+            "from": {
+                "part": "peg_12",
+                "end": "point2"
+            },
+            "to": {
+                "part": "beam5x15_1",
+                "hole": "conn_hole_17"
+            }
+        },
+        {
+            "from": {
+                "part": "beam15_3",
+                "hole": "conn_hole_2"
+            },
+            "to": {
+                "part": "peg_12",
+                "end": "point1"
+            }
+        },
+        {
+            "from": {
+                "part": "beam15_4",
+                "hole": "conn_hole_14"
+            },
+            "to": {
+                "part": "peg_9",
+                "end": "point2"
+            }
+        }
+    ],
+    "multi_connections": [],
+    "steps": [
+        {
+            "action": "add",
+            "part": "stick_1"
+        },
+        {
+            "action": "add",
+            "part": "peg_1"
+        },
+        {
+            "action": "add",
+            "part": "peg_2"
+        },
+        {
+            "action": "add",
+            "part": "peg_3"
+        },
+        {
+            "action": "connect",
+            "connection_index": 0
+        },
+        {
+            "action": "add",
+            "part": "peg_4"
+        },
+        {
+            "action": "add",
+            "part": "stick_2"
+        },
+        {
+            "action": "connect",
+            "connection_index": 1
+        },
+        {
+            "action": "add",
+            "part": "axle16_1"
+        },
+        {
+            "action": "connect",
+            "connection_index": 2
+        },
+        {
+            "action": "add",
+            "part": "perpendikular axle joiner_1"
+        },
+        {
+            "action": "connect",
+            "connection_index": 3
+        },
+        {
+            "action": "add",
+            "part": "perpendikular axle joiner_2"
+        },
+        {
+            "action": "connect",
+            "connection_index": 5
+        },
+        {
+            "action": "add",
+            "part": "peg_5"
+        },
+        {
+            "action": "connect",
+            "connection_index": 4
+        },
+        {
+            "action": "add",
+            "part": "peg_6"
+        },
+        {
+            "action": "add",
+            "part": "beam15_1"
+        },
+        {
+            "action": "connect",
+            "connection_index": 6
+        },
+        {
+            "action": "connect",
+            "connection_index": 7
+        },
+        {
+            "action": "add",
+            "part": "peg_7"
+        },
+        {
+            "action": "connect",
+            "connection_index": 8
+        },
+        {
+            "action": "add",
+            "part": "peg_8"
+        },
+        {
+            "action": "connect",
+            "connection_index": 9
+        },
+        {
+            "action": "add",
+            "part": "beam15_2"
+        },
+        {
+            "action": "connect",
+            "connection_index": 10
+        },
+        {
+            "action": "add",
+            "part": "axle16_2"
+        },
+        {
+            "action": "connect",
+            "connection_index": 11
+        },
+        {
+            "action": "add",
+            "part": "axle16_3"
+        },
+        {
+            "action": "add",
+            "part": "Pin 3L_1"
+        },
+        {
+            "action": "connect",
+            "connection_index": 13
+        },
+        {
+            "action": "add",
+            "part": "Pin 3L_2"
+        },
+        {
+            "action": "add",
+            "part": "Pin 3L_3"
+        },
+        {
+            "action": "connect",
+            "connection_index": 12
+        },
+        {
+            "action": "add",
+            "part": "Pin 3L_4"
+        },
+        {
+            "action": "connect",
+            "connection_index": 15
+        },
+        {
+            "action": "add",
+            "part": "beam5x15_1"
+        },
+        {
+            "action": "connect",
+            "connection_index": 14
+        },
+        {
+            "action": "add",
+            "part": "beam5x15_2"
+        },
+        {
+            "action": "connect",
+            "connection_index": 16
+        },
+        {
+            "action": "add",
+            "part": "peg_9"
+        },
+        {
+            "action": "connect",
+            "connection_index": 17
+        },
+        {
+            "action": "add",
+            "part": "peg_10"
+        },
+        {
+            "action": "connect",
+            "connection_index": 18
+        },
+        {
+            "action": "add",
+            "part": "peg_11"
+        },
+        {
+            "action": "connect",
+            "connection_index": 19
+        },
+        {
+            "action": "add",
+            "part": "peg_12"
+        },
+        {
+            "action": "connect",
+            "connection_index": 20
+        },
+        {
+            "action": "add",
+            "part": "beam15_3"
+        },
+        {
+            "action": "connect",
+            "connection_index": 21
+        },
+        {
+            "action": "add",
+            "part": "beam15_4"
+        },
+        {
+            "action": "connect",
+            "connection_index": 22
+        }
+    ]
+}
