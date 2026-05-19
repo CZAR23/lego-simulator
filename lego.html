@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEGO Technic Simulator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #080810;
+      --panel: #0d0d1a;
+      --border: #1e1e38;
+      --border2: #2a2a50;
+      --text: #c0c0e0;
+      --text-dim: #505070;
+      --accent: #5566ff;
+      --accent2: #33ddff;
+      --hover: #18183a;
+
+      --hole-female: #ff5555;
+      --hole-male: #44ee88;
+      --axle-male: #55ccff;
+      --axle-female: #ffdd44;
+
+      --beam15: #e63946;
+      --pin3l: #339af0;
+      --axlejoiner: #51cf66;
+      --axlepeg: #ff922b;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* ─── SIDEBAR ────────────────────────────────────── */
+    #sidebar {
+      width: 190px;
+      min-width: 190px;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #sidebar-header {
+      padding: 14px 14px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #sidebar-header h1 {
+      font-size: 13px;
+      letter-spacing: 4px;
+      color: var(--text-dim);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    #sidebar-header p {
+      font-size: 10px;
+      color: #2a2a50;
+      letter-spacing: 2px;
+      margin-top: 2px;
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    #parts-list {
+      flex: 1;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+    }
+
+    .part-card {
+      background: #111122;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 10px 10px 8px;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s, transform 0.1s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .part-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      border-radius: 5px 0 0 5px;
+    }
+
+    .part-card[data-part="beam15"]::before {
+      background: var(--beam15);
+    }
+
+    .part-card[data-part="Pin 3L"]::before {
+      background: var(--pin3l);
+    }
+
+    .part-card[data-part="perpendikular axle joiner"]::before {
+      background: var(--axlejoiner);
+    }
+
+    .part-card[data-part="axlepeg"]::before {
+      background: var(--axlepeg);
+    }
+
+    .part-card:hover {
+      background: #16162e;
+      border-color: var(--border2);
+      transform: translateX(2px);
+    }
+
+    .part-card:active {
+      transform: translateX(4px) scale(0.98);
+    }
+
+    .part-name {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #d0d0f0;
+      margin-bottom: 3px;
+      margin-left: 4px;
+    }
+
+    .part-meta {
+      font-size: 9px;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+      font-family: 'Share Tech Mono', monospace;
+      margin-left: 4px;
+    }
+
+    .part-add-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--border2);
+      border: none;
+      color: var(--text-dim);
+      width: 22px;
+      height: 22px;
+      border-radius: 3px;
+      font-size: 16px;
+      line-height: 22px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.1s, color 0.1s;
+    }
+
+    .part-card:hover .part-add-btn {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    #sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .legend-title {
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--text-dim);
+      margin-bottom: 7px;
+      font-weight: 600;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 4px 0;
+      font-size: 10px;
+      color: #7070a0;
+      font-family: 'Share Tech Mono', monospace;
+      letter-spacing: 0.5px;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 6px currentColor;
+    }
+
+    /* ─── MAIN AREA ──────────────────────────────────── */
+    #main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ─── TOOLBAR ───────────────────────────────────── */
+    #toolbar {
+      height: 46px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tb-label {
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      font-weight: 600;
+      margin: 0 2px;
+    }
+
+    .tb-btn {
+      background: #111122;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      height: 28px;
+      min-width: 32px;
+      padding: 0 10px;
+      border-radius: 4px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tb-btn:hover {
+      background: var(--hover);
+      border-color: var(--border2);
+      color: var(--text);
+    }
+
+    .tb-btn.active {
+      background: #18185a;
+      border-color: var(--accent);
+      color: var(--accent2);
+    }
+
+    .tb-btn.x-axis:hover {
+      border-color: #ff6666;
+      color: #ff6666;
+    }
+
+    .tb-btn.y-axis:hover {
+      border-color: #66ff66;
+      color: #66ff66;
+    }
+
+    .tb-btn.z-axis:hover {
+      border-color: #6699ff;
+      color: #6699ff;
+    }
+
+    .tb-btn.danger {
+      border-color: #442222;
+      color: #ff5555;
+    }
+
+    .tb-btn.danger:hover {
+      background: #220a0a;
+      border-color: #ff5555;
+    }
+
+    .tb-sep {
+      width: 1px;
+      height: 28px;
+      background: var(--border);
+      margin: 0 3px;
+      flex-shrink: 0;
+    }
+
+    #status-bar {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #sel-status {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+      padding: 3px 10px;
+      background: #0a0a18;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    #sel-status.has-sel {
+      color: var(--accent2);
+      border-color: #223344;
+      background: #061218;
+    }
+
+    .tb-input {
+      background: #0a0a18;
+      border: 1px solid var(--border);
+      color: var(--accent2);
+      width: 45px;
+      height: 28px;
+      padding: 0 5px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      border-radius: 4px;
+      text-align: center;
+      outline: none;
+    }
+
+    .tb-input:focus {
+      border-color: var(--accent);
+      background: #111122;
+    }
+
+    /* Hide spin buttons for a cleaner look */
+    .tb-input::-webkit-inner-spin-button,
+    .tb-input::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    /* ─── VIEWPORT ───────────────────────────────────── */
+    #viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #canvas3d {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: default;
+    }
+
+    #canvas3d.dragging {
+      cursor: grabbing;
+    }
+
+    /* ─── HUD OVERLAYS ───────────────────────────────── */
+    #snap-toast {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0a200a;
+      border: 1px solid #226622;
+      color: #66ff66;
+      padding: 7px 20px;
+      border-radius: 20px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    #snap-toast.visible {
+      opacity: 1;
+    }
+
+    #snap-toast.preview {
+      background: #101a0a;
+      border-color: #334422;
+      color: #88cc44;
+    }
+
+    #info-panel {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #0d0d1acc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      backdrop-filter: blur(8px);
+      min-width: 170px;
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    #info-panel .info-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #e0e0ff;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    #info-panel .info-row {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--text-dim);
+      margin: 3px 0;
+      letter-spacing: 0.5px;
+    }
+
+    #info-panel .info-row span {
+      color: #7070c0;
+    }
+
+    .conn-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px;
+      color: #50507a;
+      margin: 2px 0;
+    }
+
+    .conn-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .conn-item.occupied {
+      color: #304830;
+    }
+
+    #controls-hint {
+      position: absolute;
+      bottom: 16px;
+      right: 14px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px;
+      color: #252538;
+      line-height: 1.9;
+      text-align: right;
+      letter-spacing: 0.5px;
+    }
+
+    #snap-ring {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 50%;
+      border: 2px solid #66ff66;
+      transform: translate(-50%, -50%);
+      animation: ringPulse 0.6s ease-out infinite;
+      display: none;
+    }
+
+    @keyframes ringPulse {
+      0% {
+        width: 18px;
+        height: 18px;
+        opacity: 1;
+      }
+
+      100% {
+        width: 38px;
+        height: 38px;
+        opacity: 0;
+      }
+    }
+
+    /* ─── AXIS INDICATOR ─────────────────────────────── */
+    #axis-canvas {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      width: 70px;
+      height: 70px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div id="sidebar">
+    <div id="sidebar-header">
+      <h1>LEGO Lab</h1>
+      <p>TECHNIC SYSTEM v1.0</p>
+    </div>
+
+    <div id="parts-list">
+      <div class="part-card" data-part="beam15" onclick="addPart('beam15')">
+        <div class="part-name">Beam 15</div>
+        <div class="part-meta">15 HOLES · FEMALE</div>
+        <div class="part-add-btn">+</div>
+      </div>
+      <div class="part-card" data-part="Pin 3L" onclick="addPart('Pin 3L')">
+        <div class="part-name">Pin 3L</div>
+        <div class="part-meta">1F · 2M · CONNECTOR</div>
+        <div class="part-add-btn">+</div>
+      </div>
+      <div class="part-card" data-part="perpendikular axle joiner" onclick="addPart('perpendikular axle joiner')">
+        <div class="part-name">Axle Joiner</div>
+        <div class="part-meta">PERP · 1AF · 1HF</div>
+        <div class="part-add-btn">+</div>
+      </div>
+      <div class="part-card" data-part="axlepeg" onclick="addPart('axlepeg')">
+        <div class="part-name">Axle Peg</div>
+        <div class="part-meta">1AM · 1HM · DUAL</div>
+        <div class="part-add-btn">+</div>
+      </div>
+      <div class="part-card" data-part="longpeg" onclick="addPart('longpeg')">
+        <div class="part-name">Long Peg</div>
+        <div class="part-meta">3 HOLES · MALE</div>
+        <div class="part-add-btn">+</div>
+      </div>
+      <div class="part-card" data-part="axle16" onclick="addPart('axle16')">
+        <div class="part-name">axle16</div>
+        <div class="part-meta">16L · MALE</div>
+        <div class="part-add-btn">+</div>
+      </div>
+      <div class="part-card" data-part="beam5x15" onclick="addPart('beam5x15')">
+        <div class="part-name">beam5x15</div>
+        <div class="part-meta">36H · FEMALE</div>
+        <div class="part-add-btn">+</div>
+      </div>
+      <div class="part-card" data-part="stick" onclick="addPart('stick')">
+        <div class="part-name">stick</div>
+        <div class="part-meta">24H · FEMALE</div>
+        <div class="part-add-btn">+</div>
+      </div>
+      <div class="part-card" data-part="peg" onclick="addPart('peg')">
+        <div class="part-name">peg</div>
+        <div class="part-meta">24H · FEMALE</div>
+        <div class="part-add-btn">+</div>
+      </div>
+    </div>
+
+    <div id="sidebar-footer">
+      <div class="legend-title">SNAP TYPES</div>
+      <div class="legend-row">
+        <div class="legend-dot" style="background:var(--hole-female);color:var(--hole-female)"></div>
+        hole_female
+      </div>
+      <div class="legend-row">
+        <div class="legend-dot" style="background:var(--hole-male);color:var(--hole-male)"></div>
+        hole_male
+      </div>
+      <div class="legend-row">
+        <div class="legend-dot" style="background:var(--axle-male);color:var(--axle-male)"></div>
+        axle_male
+      </div>
+      <div class="legend-row">
+        <div class="legend-dot" style="background:var(--axle-female);color:var(--axle-female)"></div>
+        axle_female
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div id="main">
+    <!-- TOOLBAR -->
+    <div id="toolbar">
+      <span class="tb-label">STEP</span>
+      <input type="number" id="rot-angle" class="tb-input" value="90" step="5" min="0" max="360">
+      <span class="tb-label" style="margin-left:-2px">°</span>
+
+
+      <div class="tb-sep"></div>
+      <span class="tb-label">ROTATE</span>
+      <button class="tb-btn x-axis" onclick="rotateSelected('x', 1)">X+</button>
+      <button class="tb-btn x-axis" onclick="rotateSelected('x', -1)">X−</button>
+      <div class="tb-sep"></div>
+      <button class="tb-btn y-axis" onclick="rotateSelected('y', 1)">Y+</button>
+      <button class="tb-btn y-axis" onclick="rotateSelected('y', -1)">Y−</button>
+      <div class="tb-sep"></div>
+      <button class="tb-btn z-axis" onclick="rotateSelected('z', 1)">Z+</button>
+      <button class="tb-btn z-axis" onclick="rotateSelected('z', -1)">Z−</button>
+      <div class="tb-sep"></div>
+      <button class="tb-btn danger" onclick="resetRotation()" title="Reset Rotation to 0,0,0">RESET ROT</button>
+
+      <div class="tb-sep"></div>
+      <button class="tb-btn" id="edit-toggle-btn" onclick="toggleEditMode()"
+        style="border-color:#ff922b;color:#ff922b">✏ EDIT OFF</button>
+      <div class="tb-sep"></div>
+      <button class="tb-btn" id="snap-toggle-btn" onclick="toggleSnaps()">SNAPS ON</button>
+      <button class="tb-btn" id="arrows-toggle-btn" onclick="toggleArrows()">ARROWS ON</button>
+      <div class="tb-sep"></div>
+      <button class="tb-btn" id="export-btn" onclick="exportScene()" style="border-color:#33ddff;color:#33ddff"
+        title="Export current scene to JSON">⬇ EXPORT</button>
+      <button class="tb-btn" id="import-btn" onclick="document.getElementById('import-file-input').click()"
+        style="border-color:#33ddff;color:#33ddff" title="Import scene from JSON">⬆ IMPORT</button>
+      <input type="file" id="import-file-input" accept=".json,application/json" style="display:none">
+      <div class="tb-sep"></div>
+      <button class="tb-btn danger" onclick="deleteSelected()">DELETE</button>
+
+      <div id="status-bar">
+        <div id="sel-status">NOTHING SELECTED</div>
+      </div>
+    </div>
+
+    <!-- VIEWPORT -->
+    <div id="viewport">
+      <canvas id="canvas3d"></canvas>
+
+      <!-- Info panel -->
+      <div id="info-panel">
+        <div class="info-name" id="info-name">—</div>
+        <div class="info-row">ID: <span id="info-id">—</span></div>
+        <div class="info-row" style="margin-bottom:6px">CONNS: <span id="info-conns-count">—</span></div>
+        <div id="info-conns-list"></div>
+      </div>
+
+      <!-- Snap toast -->
+      <div id="snap-toast"></div>
+
+      <!-- Snap ring indicator (positioned by JS) -->
+      <div id="snap-ring"></div>
+
+      <!-- Axis canvas -->
+      <canvas id="axis-canvas" width="70" height="70"></canvas>
+
+      <!-- Controls hint -->
+      <div id="controls-hint">
+        LMB → SELECT / DRAG<br>
+        RMB → ORBIT<br>
+        SCROLL → ZOOM<br>
+        CLICK+PART → ADD TO SCENE
+      </div>
+    </div>
+  </div>
+
+  <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    // ════════════════════════════════════════════════════════════════
+    //  CONSTANTS & META DATA
+    // ════════════════════════════════════════════════════════════════
+    const SCALE = 0.1;
+    const SNAP_DIST = 0.9;
+    const ROT_STEP = Math.PI / 2;
+
+    let META = {};
+    const loader = new GLTFLoader();
+
+    async function initMeta() {
+      const resp = await fetch('all.json');
+      META = await resp.json();
+      console.log('Meta loaded:', META);
+
+      // Initialize demo scene after meta is loaded (optional hook)
+      if (typeof initDemoScene === 'function') {
+        try { initDemoScene(); } catch (e) { console.warn('initDemoScene failed:', e); }
+      }
+    }
+    initMeta();
+
+    const PART_COLOR = {
+      "beam15": 0xe63946, "Pin 3L": 0x339af0,
+      "perpendikular axle joiner": 0x51cf66, "axlepeg": 0xff922b, "longpeg": 0x999999
+    };
+
+    const CONN_COLOR = {
+      "hole_female": 0xff5555, "hole_male": 0x44ee88,
+      "axle_male": 0x55ccff, "axle_female": 0xffdd44
+    };
+
+    const COMPATIBLE = {
+      "hole_male": ["hole_female"],
+      "hole_female": ["hole_male", "axle_male"],
+      "axle_male": ["axle_female", "hole_female"],
+      "axle_female": ["axle_male"]
+    };
+
+    // ════════════════════════════════════════════════════════════════
+    //  RENDERER / SCENE / CAMERA
+    // ════════════════════════════════════════════════════════════════
+    const canvas3d = document.getElementById('canvas3d');
+    const viewport = document.getElementById('viewport');
+
+    const renderer = new THREE.WebGLRenderer({ canvas: canvas3d, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x080810);
+    scene.fog = new THREE.FogExp2(0x060610, 0.018);
+
+    const camera = new THREE.PerspectiveCamera(50, 1, 0.01, 500);
+    camera.position.set(10, 14, 18);
+    camera.lookAt(0, 0, 0);
+
+    // ─── LIGHTS ──────────────────────────────────────────────────
+    const ambLight = new THREE.AmbientLight(0x1a1a40, 1.2);
+    scene.add(ambLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 2.0);
+    dirLight.position.set(6, 14, 8);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.set(2048, 2048);
+    dirLight.shadow.camera.near = 0.1;
+    dirLight.shadow.camera.far = 60;
+    dirLight.shadow.camera.left = -20;
+    dirLight.shadow.camera.right = 20;
+    dirLight.shadow.camera.top = 20;
+    dirLight.shadow.camera.bottom = -20;
+    dirLight.shadow.bias = -0.0003;
+    scene.add(dirLight);
+
+    const rimLight = new THREE.DirectionalLight(0x334488, 0.6);
+    rimLight.position.set(-6, 4, -8);
+    scene.add(rimLight);
+
+    const fillLight = new THREE.DirectionalLight(0x442255, 0.3);
+    fillLight.position.set(0, -5, 5);
+    scene.add(fillLight);
+
+    // ─── GRID & GROUND ───────────────────────────────────────────
+    const grid1 = new THREE.GridHelper(60, 120, 0x111130, 0x0e0e28);
+    scene.add(grid1);
+
+    const groundGeo = new THREE.PlaneGeometry(200, 200);
+    const groundMat = new THREE.MeshBasicMaterial({ visible: false, side: THREE.DoubleSide });
+    const groundMesh = new THREE.Mesh(groundGeo, groundMat);
+    groundMesh.rotation.x = -Math.PI / 2;
+    groundMesh.name = 'ground';
+    scene.add(groundMesh);
+
+    // ─── ORBIT CONTROLS ──────────────────────────────────────────
+    const orbitControls = new OrbitControls(camera, canvas3d);
+    orbitControls.enableDamping = true;
+    orbitControls.dampingFactor = 0.07;
+    orbitControls.zoomSpeed = 0.8;
+    orbitControls.rotateSpeed = 0.6;
+    orbitControls.mouseButtons = {
+      LEFT: null,
+      MIDDLE: THREE.MOUSE.PAN,
+      RIGHT: THREE.MOUSE.ROTATE
+    };
+    orbitControls.touches = { ONE: null, TWO: THREE.TOUCH.ROTATE };
+
+    // ════════════════════════════════════════════════════════════════
+    //  PART INSTANCES
+    // ════════════════════════════════════════════════════════════════
+    let instances = [];
+    let nextId = 1;
+    let selectedInst = null;
+    let showSnaps = true;
+    let showArrows = true;
+    let editMode = false;
+
+    // ─── BUILD-ORDER TRACKING (for JSON export/import) ──────────────
+    // `instances` array is itself the build-order record:
+    //   - new parts get pushed (append).
+    //   - edits do NOT reorder.
+    //   - only delete removes an entry.
+    // `buildConnections` records every snap connection in formation order.
+    // When connections break (drag / rotate / delete / reset), the
+    // matching entries are removed from this list.
+    let buildConnections = []; // [{ fromInstId, fromConn, toInstId, toConn }]
+
+    function recordConnection(fromInstId, fromConnName, toInstId, toConnName) {
+      // Avoid duplicates (same unordered pair)
+      const exists = buildConnections.some(bc =>
+        (bc.fromInstId === fromInstId && bc.toInstId === toInstId &&
+          bc.fromConn === fromConnName && bc.toConn === toConnName) ||
+        (bc.fromInstId === toInstId && bc.toInstId === fromInstId &&
+          bc.fromConn === toConnName && bc.toConn === fromConnName)
+      );
+      if (!exists) {
+        buildConnections.push({
+          fromInstId, fromConn: fromConnName,
+          toInstId, toConn: toConnName
+        });
+      }
+    }
+
+    function removeBuildConnectionsForInst(instId) {
+      buildConnections = buildConnections.filter(
+        bc => bc.fromInstId !== instId && bc.toInstId !== instId
+      );
+    }
+
+    const outlineMats = {}; // cache
+    function getOutlineMat(partName) {
+      if (!outlineMats[partName]) {
+        outlineMats[partName] = new THREE.MeshBasicMaterial({
+          color: 0xaaaaff, side: THREE.BackSide,
+          transparent: true, opacity: 0.35
+        });
+      }
+      return outlineMats[partName].clone();
+    }
+
+    function buildSnapSpheres(connections) {
+      const group = new THREE.Group();
+      group.name = 'snaps';
+      connections.forEach(conn => {
+        const col = CONN_COLOR[conn.type] || 0xffffff;
+        const geo = new THREE.SphereGeometry(0.14, 8, 6);
+        const mat = new THREE.MeshStandardMaterial({
+          color: col, emissive: col, emissiveIntensity: 0.5,
+          roughness: 0.1, metalness: 0.9,
+          transparent: true, opacity: 0.9
+        });
+        const sphere = new THREE.Mesh(geo, mat);
+        sphere.position.set(
+          conn.position[0] * SCALE,
+          conn.position[1] * SCALE,
+          conn.position[2] * SCALE
+        );
+        sphere.userData.isSnapSphere = true;
+        group.add(sphere);
+      });
+      return group;
+    }
+
+    function buildArrows(connections) {
+      const group = new THREE.Group();
+      group.name = 'arrows';
+      connections.forEach(conn => {
+        const col = CONN_COLOR[conn.type] || 0xffffff;
+        const dirs = conn.directions ? conn.directions : (conn.direction ? [conn.direction] : []);
+        const origin = new THREE.Vector3(
+          conn.position[0] * SCALE,
+          conn.position[1] * SCALE,
+          conn.position[2] * SCALE
+        );
+        dirs.forEach(d => {
+          const dir = new THREE.Vector3(d[0], d[1], d[2]).normalize();
+          const arrow = new THREE.ArrowHelper(dir, origin, 0.45, col, 0.13, 0.09);
+          group.add(arrow);
+        });
+      });
+      return group;
+    }
+
+    function createInstance(partName) {
+      const meta = META[partName];
+      if (!meta) return null;
+
+      const id = nextId++;
+      const group = new THREE.Group();
+      group.userData = { id, partName, isLegoGroup: true };
+
+      const dim = meta.transform.dimensions;
+      const [w, h, d] = [dim[0] * SCALE, dim[1] * SCALE, dim[2] * SCALE];
+
+      // Placeholder mesh (invisible but used for raycasting until GLB loads)
+      const bodyGeo = new THREE.BoxGeometry(w, h, d);
+      const bodyMat = new THREE.MeshStandardMaterial({
+        color: PART_COLOR[partName] || 0x888888,
+        roughness: 0.28, metalness: 0.12,
+        transparent: true, opacity: 0.1, visible: false
+      });
+      const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+      bodyMesh.castShadow = true;
+      bodyMesh.receiveShadow = true;
+      bodyMesh.userData = { isLegoBody: true, instId: id };
+      group.add(bodyMesh);
+
+      // Load GLB
+      loader.load(`glb/${partName}.glb`, (gltf) => {
+        const model = gltf.scene;
+        // Scale GLB to match the SCALE factor used for snap points & hitbox
+        model.scale.set(SCALE, SCALE, SCALE);
+        // Apply part color to all meshes in the model
+        model.traverse(child => {
+          if (child.isMesh) {
+            child.material = new THREE.MeshStandardMaterial({
+              color: PART_COLOR[partName] || 0x888888,
+              roughness: 0.28, metalness: 0.12
+            });
+            child.castShadow = true;
+            child.receiveShadow = true;
+            child.userData = { isLegoBody: true, instId: id };
+          }
+        });
+        group.add(model);
+        // Replace the bodyMesh for raycasting if possible, or just keep it as collider
+        // For simplicity, we keep the box as the main raycast target
+      }, undefined, (err) => {
+        console.error(`Error loading GLB for ${partName}:`, err);
+        // Fallback: make the box visible
+        bodyMesh.material.visible = true;
+        bodyMesh.material.opacity = 1;
+        bodyMesh.material.transparent = false;
+      });
+
+      // Edge glow lines
+      const edgesGeo = new THREE.EdgesGeometry(bodyGeo);
+      const edgesMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.06 });
+      const edges = new THREE.LineSegments(edgesGeo, edgesMat);
+      group.add(edges);
+
+      // Snap spheres
+      const snapGrp = buildSnapSpheres(meta.connections);
+      snapGrp.visible = showSnaps;
+      group.add(snapGrp);
+
+      // Arrows
+      const arrowGrp = buildArrows(meta.connections);
+      arrowGrp.visible = showArrows;
+      group.add(arrowGrp);
+
+      scene.add(group);
+
+      // Connection state
+      const connections = meta.connections.map(c => ({
+        ...c,
+        localPos: new THREE.Vector3(c.position[0] * SCALE, c.position[1] * SCALE, c.position[2] * SCALE),
+        occupied: false,
+        occupiedBy: null
+      }));
+
+      const inst = { id, partName, group, bodyMesh, connections, locked: false, direction: 'pos' };
+      instances.push(inst);
+      return inst;
+    }
+
+    function getInstById(id) { return instances.find(i => i.id === id); }
+    function getInstByBody(mesh) {
+      const id = mesh?.userData?.instId;
+      return id !== undefined ? getInstById(id) : null;
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    //  SELECTION
+    // ════════════════════════════════════════════════════════════════
+    function selectInst(inst) {
+      deselect();
+      if (!inst) return;
+      selectedInst = inst;
+
+      const dim = META[inst.partName].transform.dimensions;
+      const s = 1.09;
+      const outGeo = new THREE.BoxGeometry(dim[0] * SCALE * s, dim[1] * SCALE * s, dim[2] * SCALE * s);
+      const outline = new THREE.Mesh(outGeo, getOutlineMat(inst.partName));
+      outline.name = 'outline';
+      inst.group.add(outline);
+
+      inst.bodyMesh.material.emissive.set(0x1a1a55);
+      inst.bodyMesh.material.emissiveIntensity = 1;
+
+      updateInfoPanel(inst);
+      updateStatusBar();
+    }
+
+    function deselect() {
+      if (!selectedInst) return;
+      const ol = selectedInst.group.getObjectByName('outline');
+      if (ol) selectedInst.group.remove(ol);
+      selectedInst.bodyMesh.material.emissive.set(0x000000);
+      selectedInst.bodyMesh.material.emissiveIntensity = 0;
+      selectedInst = null;
+      document.getElementById('info-panel').style.display = 'none';
+      updateStatusBar();
+    }
+
+    function updateInfoPanel(inst) {
+      const panel = document.getElementById('info-panel');
+      panel.style.display = 'block';
+      document.getElementById('info-name').textContent = inst.partName;
+      document.getElementById('info-id').textContent = `PART_${inst.id}`;
+      document.getElementById('info-conns-count').textContent = inst.connections.length;
+
+      const list = document.getElementById('info-conns-list');
+      list.innerHTML = inst.connections.map(c => {
+        const col = CONN_COLOR[c.type] ? '#' + CONN_COLOR[c.type].toString(16).padStart(6, '0') : '#888';
+        return `<div class="conn-item${c.occupied ? ' occupied' : ''}">
+      <div class="conn-dot" style="background:${col}"></div>
+      ${c.name} · ${c.type}${c.occupied ? ' [✓]' : ''}
+    </div>`;
+      }).join('');
+    }
+
+    function updateStatusBar() {
+      const el = document.getElementById('sel-status');
+      if (selectedInst) {
+        const lockLabel = selectedInst.locked ? ' 🔒' : ' 🔓';
+        const editLabel = editMode ? ' [EDITING]' : '';
+        el.textContent = `${selectedInst.partName.toUpperCase()} #${selectedInst.id}${lockLabel}${editLabel}`;
+        el.classList.add('has-sel');
+      } else {
+        el.textContent = 'NOTHING SELECTED';
+        el.classList.remove('has-sel');
+      }
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    //  RAYCASTING
+    // ════════════════════════════════════════════════════════════════
+    const raycaster = new THREE.Raycaster();
+    const ndcMouse = new THREE.Vector2();
+
+    function setNDC(e) {
+      const r = canvas3d.getBoundingClientRect();
+      ndcMouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ndcMouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+    }
+
+    function raycastBodies(e) {
+      setNDC(e);
+      raycaster.setFromCamera(ndcMouse, camera);
+      const meshes = instances.map(i => i.bodyMesh);
+      const hits = raycaster.intersectObjects(meshes, false);
+      return hits.length ? getInstByBody(hits[0].object) : null;
+    }
+
+    const _dragPlane = new THREE.Plane();
+    const _dragTarget = new THREE.Vector3();
+
+    function raycastDragPlane(e) {
+      setNDC(e);
+      raycaster.setFromCamera(ndcMouse, camera);
+      return raycaster.ray.intersectPlane(_dragPlane, _dragTarget) ? _dragTarget.clone() : null;
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    //  SNAP LOGIC
+    // ════════════════════════════════════════════════════════════════
+    function findSnap(dragged) {
+      let best = null, bestDist = SNAP_DIST;
+
+      dragged.connections.forEach(mc => {
+        if (mc.occupied) return;
+        const compatTypes = COMPATIBLE[mc.type];
+        if (!compatTypes) return;
+
+        const mWorldPos = dragged.group.localToWorld(mc.localPos.clone());
+
+        instances.forEach(other => {
+          if (other.id === dragged.id) return;
+          other.connections.forEach(oc => {
+            if (oc.occupied) return;
+            if (!compatTypes.includes(oc.type)) return;
+            const oWorldPos = other.group.localToWorld(oc.localPos.clone());
+            const dist = mWorldPos.distanceTo(oWorldPos);
+            if (dist < bestDist) {
+              bestDist = dist;
+              best = { mc, oc, other, mWorldPos: mWorldPos.clone(), oWorldPos: oWorldPos.clone(), dist };
+            }
+          });
+        });
+      });
+      return best;
+    }
+
+    function applySnap(dragged, snap) {
+      // 1) Align rotation: male dir → oppose female dir
+      const myDirs = snap.mc.directions ? snap.mc.directions : (snap.mc.direction ? [snap.mc.direction] : null);
+      const otherDirs = snap.oc.directions ? snap.oc.directions : (snap.oc.direction ? [snap.oc.direction] : null);
+
+      if (myDirs && otherDirs) {
+        // Find pair of dirs that are most anti-aligned
+        let bestDot = 2, bestMyDir, bestOtherDir;
+        myDirs.forEach(md => {
+          const mwDir = new THREE.Vector3(md[0], md[1], md[2]).applyQuaternion(dragged.group.quaternion).normalize();
+          otherDirs.forEach(od => {
+            const owDir = new THREE.Vector3(od[0], od[1], od[2]).applyQuaternion(snap.other.group.quaternion).normalize();
+            const dot = mwDir.dot(owDir);
+            // We want dot close to -1 (opposing)
+            if (dot < bestDot) { bestDot = dot; bestMyDir = mwDir; bestOtherDir = owDir; }
+          });
+        });
+
+        if (bestMyDir && bestOtherDir && bestDot > -0.98) {
+          // Rotate dragged so bestMyDir aligns with -bestOtherDir
+          const target = bestOtherDir.clone().negate();
+          const rotQ = new THREE.Quaternion().setFromUnitVectors(bestMyDir, target);
+          dragged.group.quaternion.premultiply(rotQ);
+        }
+      }
+
+      // 2) Translate to align positions
+      const mWorldPos2 = dragged.group.localToWorld(snap.mc.localPos.clone());
+      const oWorldPos2 = snap.other.group.localToWorld(snap.oc.localPos.clone());
+      const offset = oWorldPos2.clone().sub(mWorldPos2);
+      dragged.group.position.add(offset);
+
+      // 3) Mark occupied
+      snap.mc.occupied = true;
+      snap.oc.occupied = true;
+      snap.mc.occupiedBy = snap.other.id;
+      snap.oc.occupiedBy = dragged.id;
+
+      // Record this connection for JSON export (in formation order).
+      // The dragged part is the "newer" side at the moment of snap.
+      recordConnection(dragged.id, snap.mc.name, snap.other.id, snap.oc.name);
+
+      // Update info panels
+      if (selectedInst) updateInfoPanel(selectedInst);
+
+      showToast(`SNAPPED! ${snap.mc.name} ↔ ${snap.oc.name}`, false);
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    //  TOAST & SNAP RING
+    // ════════════════════════════════════════════════════════════════
+    let toastTimer = null;
+    function showToast(msg, preview = false) {
+      const el = document.getElementById('snap-toast');
+      el.textContent = preview ? '⚡ ' + msg : '✓ ' + msg;
+      el.className = 'visible' + (preview ? ' preview' : '');
+      clearTimeout(toastTimer);
+      if (!preview) toastTimer = setTimeout(() => el.className = '', 2200);
+    }
+    function hideToast() {
+      clearTimeout(toastTimer);
+      document.getElementById('snap-toast').className = '';
+    }
+
+    const snapRingEl = document.getElementById('snap-ring');
+    function showSnapRing(worldPos) {
+      // Project worldPos to screen
+      const pos = worldPos.clone().project(camera);
+      const rect = viewport.getBoundingClientRect();
+      const x = (pos.x * 0.5 + 0.5) * rect.width;
+      const y = (-pos.y * 0.5 + 0.5) * rect.height;
+      snapRingEl.style.left = x + 'px';
+      snapRingEl.style.top = y + 'px';
+      snapRingEl.style.display = 'block';
+    }
+    function hideSnapRing() { snapRingEl.style.display = 'none'; }
+
+    // ════════════════════════════════════════════════════════════════
+    //  DRAG SYSTEM
+    // ════════════════════════════════════════════════════════════════
+    let dragState = null; // { inst, offset, pendingSnap }
+
+    function startDrag(inst, e) {
+      const pt = raycastDragPlane(e);
+      if (!pt) return;
+
+      // FIX: Clear existing connections so the part can re-snap elsewhere
+      inst.connections.forEach(c => {
+        if (c.occupied && c.occupiedBy !== null) {
+          const other = getInstById(c.occupiedBy);
+          if (other) {
+            other.connections.forEach(oc => {
+              if (oc.occupiedBy === inst.id) {
+                oc.occupied = false;
+                oc.occupiedBy = null;
+              }
+            });
+          }
+          c.occupied = false;
+          c.occupiedBy = null;
+        }
+      });
+
+      // Also wipe this part's connection entries from the build history.
+      // New snaps will be re-recorded on applySnap.
+      removeBuildConnectionsForInst(inst.id);
+
+      // Set the initial drag plane height to current object height
+      _dragPlane.setFromNormalAndCoplanarPoint(
+        new THREE.Vector3(0, 1, 0),
+        inst.group.position
+      );
+
+      const groundPt = raycastDragPlane(e);
+      if (!groundPt) return;
+
+      dragState = {
+        inst,
+        offset: inst.group.position.clone().sub(groundPt),
+        pendingSnap: null,
+        moved: false
+      };
+      canvas3d.classList.add('dragging');
+      orbitControls.enabled = false;
+    }
+
+    function updateDrag(e) {
+      if (!dragState) return;
+      const pt = raycastDragPlane(e);
+      if (!pt) return;
+      dragState.moved = true;
+      dragState.inst.group.position.copy(pt.clone().add(dragState.offset));
+
+      // Snap search
+      const snap = findSnap(dragState.inst);
+      dragState.pendingSnap = snap;
+      if (snap) {
+        showToast(`${snap.mc.name} → ${snap.oc.name}`, true);
+        showSnapRing(snap.oWorldPos);
+      } else {
+        hideToast();
+        hideSnapRing();
+      }
+    }
+
+    function endDrag() {
+      if (!dragState) return;
+      if (dragState.moved && dragState.pendingSnap) {
+        applySnap(dragState.inst, dragState.pendingSnap);
+      } else {
+        hideToast();
+      }
+      // Lock the part after placing it
+      dragState.inst.locked = true;
+      hideSnapRing();
+      dragState = null;
+      canvas3d.classList.remove('dragging');
+      orbitControls.enabled = true;
+      updateStatusBar();
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    //  MOUSE EVENTS
+    // ════════════════════════════════════════════════════════════════
+    let mouseDownPos = null;
+    let mouseDownButton = -1;
+
+    canvas3d.addEventListener('mousedown', e => {
+      mouseDownPos = { x: e.clientX, y: e.clientY };
+      mouseDownButton = e.button;
+
+      if (e.button === 0) {
+        const hit = raycastBodies(e);
+        if (hit) {
+          if (selectedInst !== hit) selectInst(hit);
+          // Only allow drag if part is unlocked or edit mode is on
+          if (!hit.locked || editMode) {
+            startDrag(hit, e);
+          }
+        } else {
+          deselect();
+          // allow orbit on empty click with LMB
+          orbitControls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
+        }
+      }
+    });
+
+    canvas3d.addEventListener('mousemove', e => {
+      if (dragState) {
+        updateDrag(e);
+      }
+    });
+
+    canvas3d.addEventListener('mouseup', e => {
+      if (e.button === 0) {
+        if (dragState) {
+          endDrag();
+        }
+        // restore no-LMB-orbit
+        orbitControls.mouseButtons.LEFT = null;
+      }
+      mouseDownPos = null;
+      mouseDownButton = -1;
+    });
+
+    canvas3d.addEventListener('wheel', e => {
+      if (dragState) {
+        // Prevent zooming when dragging
+        e.preventDefault();
+
+        // Sensitivity factor for vertical movement
+        const scrollAmount = e.deltaY * -0.005;
+
+        // Move the object vertically (world Y axis)
+        dragState.inst.group.position.y += scrollAmount;
+
+        // Rebuild drag plane at the new height so future mouse moves stay on this plane
+        _dragPlane.setFromNormalAndCoplanarPoint(
+          new THREE.Vector3(0, 1, 0),
+          dragState.inst.group.position
+        );
+
+        // Recalculate offset so mouse-drag stays consistent after height change
+        const pt = raycastDragPlane(e);
+        if (pt) {
+          dragState.offset.copy(dragState.inst.group.position).sub(pt);
+        }
+
+        // Re-check snaps after vertical move
+        const snap = findSnap(dragState.inst);
+        dragState.pendingSnap = snap;
+        if (snap) {
+          showToast(`${snap.mc.name} → ${snap.oc.name}`, true);
+          showSnapRing(snap.oWorldPos);
+        } else {
+          hideToast();
+          hideSnapRing();
+        }
+      }
+    }, { passive: false });
+
+    canvas3d.addEventListener('contextmenu', e => e.preventDefault());
+
+    // ════════════════════════════════════════════════════════════════
+    //  PUBLIC CONTROLS
+    // ════════════════════════════════════════════════════════════════
+    window.addPart = function (partName) {
+      const inst = createInstance(partName);
+      if (!inst) return;
+      const spread = 2.5;
+      inst.group.position.set(
+        (Math.random() - 0.5) * spread,
+        0,
+        (Math.random() - 0.5) * spread
+      );
+      selectInst(inst);
+    };
+
+    window.rotateSelected = function (axis, sign) {
+      if (!selectedInst) return;
+      // Block rotation if part is locked and not in edit mode
+      if (selectedInst.locked && !editMode) {
+        showToast('🔒 Part is locked. Press EDIT to unlock.', false);
+        return;
+      }
+
+      // Get value from input field, default to 90 if empty or invalid
+      const inputVal = parseFloat(document.getElementById('rot-angle').value);
+      const angleDegrees = isNaN(inputVal) ? 90 : inputVal;
+
+      // Convert degrees to radians for Three.js
+      const angleRadians = (angleDegrees * Math.PI / 180) * sign;
+
+      // Apply rotation
+      if (axis === 'x') selectedInst.group.rotation.x += angleRadians;
+      if (axis === 'y') selectedInst.group.rotation.y += angleRadians;
+      if (axis === 'z') selectedInst.group.rotation.z += angleRadians;
+
+      // Clear existing snapped connections because the geometry moved
+      // This prevents the part from staying "snapped" to empty air after rotating
+      selectedInst.connections.forEach(c => {
+        if (c.occupied && c.occupiedBy !== null) {
+          const other = getInstById(c.occupiedBy);
+          if (other) {
+            other.connections.forEach(oc => {
+              if (oc.occupiedBy === selectedInst.id) {
+                oc.occupied = false;
+                oc.occupiedBy = null;
+              }
+            });
+          }
+          c.occupied = false;
+          c.occupiedBy = null;
+        }
+      });
+
+      // Mirror the clear in the build-history record.
+      removeBuildConnectionsForInst(selectedInst.id);
+
+      if (selectedInst) updateInfoPanel(selectedInst);
+    };
+
+    window.deleteSelected = function () {
+      if (!selectedInst) return;
+      // Free connections
+      selectedInst.connections.forEach(c => {
+        if (c.occupied && c.occupiedBy !== null) {
+          const other = getInstById(c.occupiedBy);
+          if (other) {
+            other.connections.forEach(oc => {
+              if (oc.occupiedBy === selectedInst.id) {
+                oc.occupied = false;
+                oc.occupiedBy = null;
+              }
+            });
+          }
+          c.occupied = false; c.occupiedBy = null;
+        }
+      });
+      // Remove this instance's entries from the build-history record.
+      removeBuildConnectionsForInst(selectedInst.id);
+      scene.remove(selectedInst.group);
+      instances = instances.filter(i => i.id !== selectedInst.id);
+      selectedInst = null;
+      document.getElementById('info-panel').style.display = 'none';
+      updateStatusBar();
+    };
+
+    window.clearAll = function () {
+      instances.forEach(i => scene.remove(i.group));
+      instances = [];
+      buildConnections = [];
+      nextId = 1;
+      selectedInst = null;
+      document.getElementById('info-panel').style.display = 'none';
+      updateStatusBar();
+    };
+
+    window.toggleSnaps = function () {
+      showSnaps = !showSnaps;
+      instances.forEach(i => {
+        const sg = i.group.getObjectByName('snaps');
+        if (sg) sg.visible = showSnaps;
+      });
+      const btn = document.getElementById('snap-toggle-btn');
+      btn.textContent = showSnaps ? 'SNAPS ON' : 'SNAPS OFF';
+      btn.classList.toggle('active', showSnaps);
+    };
+
+    window.toggleEditMode = function () {
+      editMode = !editMode;
+      const btn = document.getElementById('edit-toggle-btn');
+      if (editMode) {
+        btn.textContent = '✏ EDIT ON';
+        btn.style.borderColor = '#66ff66';
+        btn.style.color = '#66ff66';
+        btn.style.background = '#0a200a';
+      } else {
+        btn.textContent = '✏ EDIT OFF';
+        btn.style.borderColor = '#ff922b';
+        btn.style.color = '#ff922b';
+        btn.style.background = '';
+      }
+      updateStatusBar();
+    };
+
+    window.resetRotation = function () {
+      if (!selectedInst) return;
+      if (selectedInst.locked && !editMode) {
+        showToast('🔒 Part is locked. Press EDIT to unlock.', false);
+        return;
+      }
+
+      // Reset rotation to Euler (0, 0, 0)
+      selectedInst.group.rotation.set(0, 0, 0);
+
+      // Clear existing snapped connections
+      // Since the geometry has physically moved/flipped, old snaps are no longer valid
+      selectedInst.connections.forEach(c => {
+        if (c.occupied && c.occupiedBy !== null) {
+          const other = getInstById(c.occupiedBy);
+          if (other) {
+            other.connections.forEach(oc => {
+              if (oc.occupiedBy === selectedInst.id) {
+                oc.occupied = false;
+                oc.occupiedBy = null;
+              }
+            });
+          }
+          c.occupied = false;
+          c.occupiedBy = null;
+        }
+      });
+
+      // Mirror the clear in the build-history record.
+      removeBuildConnectionsForInst(selectedInst.id);
+
+      // Update UI panels to show connections are now free
+      updateInfoPanel(selectedInst);
+      updateInfoPanel(selectedInst);
+
+      // Visual feedback: show a quick toast
+      showToast("Rotation Reset to 0°", false);
+    };
+
+    window.toggleArrows = function () {
+      showArrows = !showArrows;
+      instances.forEach(i => {
+        const ag = i.group.getObjectByName('arrows');
+        if (ag) ag.visible = showArrows;
+      });
+      const btn = document.getElementById('arrows-toggle-btn');
+      btn.textContent = showArrows ? 'ARROWS ON' : 'ARROWS OFF';
+      btn.classList.toggle('active', showArrows);
+    };
+
+    // ════════════════════════════════════════════════════════════════
+    //  JSON EXPORT / IMPORT
+    // ════════════════════════════════════════════════════════════════
+    //
+    //  FORMAT (matches the user-supplied sample exactly):
+    //  {
+    //    "instances": [
+    //      { "id": "<type>_<n>", "type": "<type>",
+    //        "position": [x,y,z],   // UNSCALED LEGO units (worldPos / SCALE)
+    //        "rotation": [x,y,z],   // Euler XYZ, radians
+    //        "direction": "pos"|"neg" }
+    //    ],
+    //    "connections": [
+    //      { "from": { "part": "<id>", "end"|"hole": "<connName>" },
+    //        "to":   { "part": "<id>", "end"|"hole": "<connName>" } }
+    //    ],
+    //    "multi_connections": [],
+    //    "steps": [ {action:"add", part:"<id>"},
+    //               {action:"connect", connection_index:<i>}, ... ]
+    //  }
+    //
+    //  ORDERING RULES (per user spec):
+    //   - `instances` is in the order parts were ADDED (insertion order).
+    //   - Editing a part does NOT reorder it; only DELETE removes it.
+    //   - So if you add 7 parts then edit the 3rd, it stays at index 2.
+    //   - `connections` is in formation order (the order snaps happened).
+    //   - In each connection entry, the "from" side is the part that was
+    //     added LATER (higher index in `instances`); "to" is the earlier one.
+    //   - The key under from/to is "hole" if the connection name contains
+    //     "hole", otherwise "end" (matches sample: conn_hole_* vs conn_peg*).
+    //   - `steps` is reconstructed: walk instances in order; for each one,
+    //     emit `add`, then any `connect` entries whose LATER part is this
+    //     instance (in their formation order).
+
+    function connKeyFor(connName) {
+      // "conn_hole_1_pos" → "hole"; "conn_pegA" → "end"
+      return /hole/i.test(connName) ? 'hole' : 'end';
+    }
+
+    function buildExportData() {
+      // 1) Assign type-based display IDs based on current order of `instances`.
+      const typeCounters = {};
+      const idMap = new Map();           // numericId -> "type_n"
+      const instIdxMap = new Map();      // numericId -> index in instances
+      instances.forEach((inst, idx) => {
+        typeCounters[inst.partName] = (typeCounters[inst.partName] || 0) + 1;
+        idMap.set(inst.id, `${inst.partName}_${typeCounters[inst.partName]}`);
+        instIdxMap.set(inst.id, idx);
+      });
+
+      // 2) Build the `instances` array.
+      const expInstances = instances.map(inst => {
+        const p = inst.group.position;
+        const r = inst.group.rotation;
+        return {
+          id: idMap.get(inst.id),
+          type: inst.partName,
+          // Convert world units back to JSON's pre-SCALE units.
+          position: [
+            +(p.x / SCALE).toFixed(6),
+            +(p.y / SCALE).toFixed(6),
+            +(p.z / SCALE).toFixed(6)
+          ],
+          rotation: [
+            +r.x.toFixed(6),
+            +r.y.toFixed(6),
+            +r.z.toFixed(6)
+          ],
+          direction: inst.direction || 'pos'
+        };
+      });
+
+      // 3) Build `connections` in formation order. Orient so "from" is the
+      //    later-added instance (higher index), matching the sample format.
+      const expConnections = buildConnections
+        .filter(bc => instIdxMap.has(bc.fromInstId) && instIdxMap.has(bc.toInstId))
+        .map(bc => {
+          const fromIdx = instIdxMap.get(bc.fromInstId);
+          const toIdx = instIdxMap.get(bc.toInstId);
+
+          let aId, aConn, bId, bConn;
+          if (fromIdx >= toIdx) {
+            aId = bc.fromInstId; aConn = bc.fromConn;
+            bId = bc.toInstId; bConn = bc.toConn;
+          } else {
+            aId = bc.toInstId; aConn = bc.toConn;
+            bId = bc.fromInstId; bConn = bc.fromConn;
+          }
+          return {
+            from: { part: idMap.get(aId), [connKeyFor(aConn)]: aConn },
+            to: { part: idMap.get(bId), [connKeyFor(bConn)]: bConn }
+          };
+        });
+
+      // 4) Build `steps`. For each instance in order, emit "add" then any
+      //    "connect" entries whose later-added side IS this instance,
+      //    in their formation order.
+      const connectsByLater = new Map(); // instIdx -> [connectionIndex,...]
+      expConnections.forEach((c, ci) => {
+        const fromIdx = expInstances.findIndex(e => e.id === c.from.part);
+        const toIdx = expInstances.findIndex(e => e.id === c.to.part);
+        const laterIdx = Math.max(fromIdx, toIdx);
+        if (!connectsByLater.has(laterIdx)) connectsByLater.set(laterIdx, []);
+        connectsByLater.get(laterIdx).push(ci);
+      });
+
+      const steps = [];
+      expInstances.forEach((inst, idx) => {
+        steps.push({ action: 'add', part: inst.id });
+        (connectsByLater.get(idx) || []).forEach(ci => {
+          steps.push({ action: 'connect', connection_index: ci });
+        });
+      });
+
+      return {
+        instances: expInstances,
+        connections: expConnections,
+        multi_connections: [],
+        steps: steps
+      };
+    }
+
+    window.exportScene = function () {
+      if (instances.length === 0) {
+        showToast('Nothing to export — scene is empty', false);
+        return;
+      }
+      const data = buildExportData();
+      // 4-space indent to match the sample JSON layout.
+      const jsonText = JSON.stringify(data, null, 4);
+      const blob = new Blob([jsonText], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+
+      const ts = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `lego_scene_${ts}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      console.log('Exported scene:', data);
+      showToast(`Exported ${data.instances.length} parts, ${data.connections.length} connections`, false);
+    };
+
+    // ── IMPORT ──────────────────────────────────────────────────────
+    //
+    // Rebuilds the scene from a JSON object that matches the export format.
+    // After import, the `instances` array reflects the JSON's instance order
+    // exactly (item N in JSON → instances[N-1]), so subsequent edits keep
+    // those Nth-position semantics the user specified.
+    //
+    // GLB files load asynchronously; the scaffolding (group / hitbox / snap
+    // spheres) is created synchronously so connections snap right away.
+
+    function importSceneData(data) {
+      if (!data || !Array.isArray(data.instances)) {
+        throw new Error('Invalid JSON: missing "instances" array');
+      }
+
+      // Wipe current scene before rebuilding.
+      clearAll();
+
+      // type-based-id -> internal instance
+      const idLookup = new Map();
+      const unknownTypes = new Set();
+
+      // 1) Recreate instances in JSON order.
+      data.instances.forEach(rec => {
+        if (!META[rec.type]) {
+          unknownTypes.add(rec.type);
+          return;
+        }
+        const inst = createInstance(rec.type);
+        if (!inst) return;
+
+        // Convert JSON's pre-SCALE units → world units.
+        const p = rec.position || [0, 0, 0];
+        const r = rec.rotation || [0, 0, 0];
+        inst.group.position.set(p[0] * SCALE, p[1] * SCALE, p[2] * SCALE);
+        inst.group.rotation.set(r[0] || 0, r[1] || 0, r[2] || 0);
+        inst.direction = rec.direction || 'pos';
+        // Match runtime behaviour: imported parts are placed (i.e. locked).
+        inst.locked = true;
+
+        idLookup.set(rec.id, inst);
+      });
+
+      // 2) Re-apply each connection from the JSON. We mark the snap-points
+      //    as occupied and add an entry to buildConnections so that a
+      //    subsequent re-export reproduces the same connections list.
+      const connList = Array.isArray(data.connections) ? data.connections : [];
+      connList.forEach(c => {
+        const fromName = c.from?.end ?? c.from?.hole;
+        const toName = c.to?.end ?? c.to?.hole;
+        const fromInst = idLookup.get(c.from?.part);
+        const toInst = idLookup.get(c.to?.part);
+        if (!fromInst || !toInst || !fromName || !toName) return;
+
+        const fromConn = fromInst.connections.find(x => x.name === fromName);
+        const toConn = toInst.connections.find(x => x.name === toName);
+        if (!fromConn || !toConn) return;
+
+        fromConn.occupied = true;
+        fromConn.occupiedBy = toInst.id;
+        toConn.occupied = true;
+        toConn.occupiedBy = fromInst.id;
+
+        // Record so re-export keeps the same order. We pass fromInst as the
+        // dragged side, matching the sample's convention that "from" is the
+        // later-added (higher-index) instance — which it already is, given
+        // we created instances strictly in JSON order.
+        recordConnection(fromInst.id, fromName, toInst.id, toName);
+      });
+
+      updateStatusBar();
+
+      const partsCount = data.instances.length - unknownTypes.size;
+      let msg = `Imported ${partsCount} parts, ${connList.length} connections`;
+      if (unknownTypes.size > 0) {
+        msg += ` (skipped unknown types: ${[...unknownTypes].join(', ')})`;
+        console.warn('Unknown part types in JSON:', [...unknownTypes]);
+      }
+      showToast(msg, false);
+    }
+
+    // Wire up the hidden file input.
+    document.getElementById('import-file-input').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          importSceneData(data);
+        } catch (err) {
+          console.error('Import failed:', err);
+          showToast('Import failed: ' + err.message, false);
+        }
+      };
+      reader.onerror = () => {
+        showToast('Failed to read file', false);
+      };
+      reader.readAsText(file);
+      // Reset so picking the same file again still fires `change`.
+      e.target.value = '';
+    });
+
+    // ════════════════════════════════════════════════════════════════
+    //  AXIS MINI-MAP
+    // ════════════════════════════════════════════════════════════════
+    const axisCanvas = document.getElementById('axis-canvas');
+    const axisCtx = axisCanvas.getContext('2d');
+    const axisCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 10);
+    const axisScene = new THREE.Scene();
+
+    (function buildAxisScene() {
+      const axisLen = 0.7;
+      const axes = [
+        { dir: new THREE.Vector3(axisLen, 0, 0), color: '#ff5555', label: 'X' },
+        { dir: new THREE.Vector3(0, axisLen, 0), color: '#66ff88', label: 'Y' },
+        { dir: new THREE.Vector3(0, 0, axisLen), color: '#5599ff', label: 'Z' }
+      ];
+      axes.forEach(a => {
+        const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), a.dir]);
+        const mat = new THREE.LineBasicMaterial({ color: parseInt(a.color.replace('#', '0x')) });
+        axisScene.add(new THREE.Line(geo, mat));
+      });
+    })();
+
+    function drawAxisIndicator() {
+      // Sync axis camera to main camera rotation
+      axisCamera.position.copy(camera.position).normalize().multiplyScalar(3);
+      axisCamera.lookAt(0, 0, 0);
+
+      const w = 70, h = 70;
+      axisCtx.clearRect(0, 0, w, h);
+      axisCtx.fillStyle = 'rgba(8,8,18,0.7)';
+      axisCtx.beginPath();
+      axisCtx.arc(w / 2, h / 2, 30, 0, Math.PI * 2);
+      axisCtx.fill();
+
+      // Project axis directions
+      const proj = (v) => {
+        const p = v.clone().project(axisCamera);
+        return { x: (p.x * 0.5 + 0.5) * w, y: (-p.y * 0.5 + 0.5) * h };
+      };
+
+      const axes = [
+        { dir: new THREE.Vector3(0.6, 0, 0), color: '#ff5555', label: 'X' },
+        { dir: new THREE.Vector3(0, 0.6, 0), color: '#66ff88', label: 'Y' },
+        { dir: new THREE.Vector3(0, 0, 0.6), color: '#5599ff', label: 'Z' }
+      ];
+
+      const center = proj(new THREE.Vector3(0, 0, 0));
+      axes.forEach(a => {
+        const end = proj(a.dir);
+        axisCtx.strokeStyle = a.color;
+        axisCtx.lineWidth = 2;
+        axisCtx.beginPath();
+        axisCtx.moveTo(center.x, center.y);
+        axisCtx.lineTo(end.x, end.y);
+        axisCtx.stroke();
+
+        axisCtx.fillStyle = a.color;
+        axisCtx.font = 'bold 9px Share Tech Mono, monospace';
+        axisCtx.fillText(a.label, end.x + 2, end.y + 3);
+      });
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    //  SNAP POINT PULSE ANIMATION
+    // ════════════════════════════════════════════════════════════════
+    function pulseSpheres(t) {
+      instances.forEach((inst, pi) => {
+        const sg = inst.group.getObjectByName('snaps');
+        if (!sg || !sg.visible) return;
+        let si = 0;
+        sg.children.forEach(child => {
+          if (!child.isMesh) return;
+          const base = child.userData.isSnapSphere ? 0.4 : 0.2;
+          child.material.emissiveIntensity = base + Math.sin(t * 2.2 + pi * 1.1 + si * 0.6) * 0.25;
+          si++;
+        });
+      });
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    //  RESIZE
+    // ════════════════════════════════════════════════════════════════
+    function onResize() {
+      const w = viewport.clientWidth;
+      const h = viewport.clientHeight;
+      renderer.setSize(w, h);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    onResize();
+    window.addEventListener('resize', onResize);
+
+    // ════════════════════════════════════════════════════════════════
+    //  RENDER LOOP
+    // ════════════════════════════════════════════════════════════════
+    function animate(t) {
+      requestAnimationFrame(animate);
+      t *= 0.001;
+      orbitControls.update();
+      pulseSpheres(t);
+      drawAxisIndicator();
+      renderer.render(scene, camera);
+    }
+    animate(0);
+
+
+  </script>
+</body>
+
+</html>
